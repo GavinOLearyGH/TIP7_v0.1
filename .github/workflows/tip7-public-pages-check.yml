@@ -1,0 +1,36 @@
+name: TIP7 public Pages verification
+on:
+  push:
+    branches: ['tip7-v1.1-pages-check']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify updated public HTML and exact local asset bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          url='https://gavinolearygh.github.io/TIP7_v0.1/'
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent --show-error --location --max-time 20 "${url}?v=1.1.0" -o /tmp/tip7-page.html && cmp -s index.html /tmp/tip7-page.html; then
+              echo 'Public index.html matches verified source byte-for-byte'
+              break
+            fi
+            if [ "$attempt" -eq 20 ]; then echo 'Public source does not match release'; exit 1; fi
+            sleep 5
+          done
+          for p in design-v1.1/design.css design-v1.1/tip-shell-v1.1.css design-v1.1/tip7.css design-v1.1/product-nav.js identity/favicon.ico identity/favicon-32.png identity/favicon-48.png identity/apple-touch-icon.png identity/master-crest.png identity/tip7-share.png; do
+            mime=$(curl --fail --silent --show-error --location --max-time 20 -w '%{content_type}' "${url}${p}?v=1.1.0" -o /tmp/tip7-asset)
+            cmp "$p" /tmp/tip7-asset
+            case "$p" in
+              *.png|*.ico) [[ "$mime" == image/* ]];;
+              *.css) [[ "$mime" == text/css* ]];;
+              *.js) [[ "$mime" == *javascript* ]];;
+            esac
+            echo "Public asset verified: $p ($mime)"
+          done
+          echo 'Public Pages release and assets verified.'
