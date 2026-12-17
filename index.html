@@ -1,379 +1,58 @@
 <!doctype html>
-<html lang="en" data-tip-theme="development">
+<html lang="en" data-tip-theme="development" data-tip-design-version="1.1.0">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1914">
-<meta name="description" content="TIP7 — Stretch & Strength. Short daily movement circuits for golfers. Prototype content pending professional review.">
-<title>TIP7 — Stretch &amp; Strength</title>
-<style>
-/* TIP Design System 1.0.0 — framework-independent starter */
-:root {
-  --tip-brand-green: #08763D;
-  --tip-brand-deep: #073E28;
-  --tip-brand-forest: #062C20;
-  --tip-brand-cream: #F5F2E9;
-  --tip-brand-paper: #FFFFFF;
-  --tip-brand-ink: #101713;
-  --tip-brand-sage: #5B665F;
-  --tip-brand-soft: #EEF5F0;
-  --tip-brand-line: #D1D9D3;
-  --tip-accent-gold: #D9B975;
-  --tip-accent-lime: #D7F171;
-  --tip-achievement-gold: #DFB556;
-  --tip-wars-bg: #181B1E;
-  --tip-wars-panel: #282C30;
-  --tip-wars-panel-strong: #33383E;
-  --tip-wars-text: #F4F3EF;
-  --tip-wars-muted: #BFC3C7;
-  --tip-dev-bg: #0C1914;
-  --tip-dev-panel: #14251E;
-  --tip-dev-panel-strong: #1A3027;
-  --tip-dev-text: #F5F6F1;
-  --tip-dev-muted: #9FB0A7;
-
-  --tip-font-display: Georgia, "Times New Roman", serif;
-  --tip-font-ui: Inter, system-ui, -apple-system, BlinkMacSystemFont,
-                 "Segoe UI", Arial, sans-serif;
-  --tip-type-xs: .8125rem; /* 13px at default 16px */
-  --tip-type-sm: .875rem; /* 14px */
-  --tip-type-body: 1rem; /* 16px */
-  --tip-type-lg: 1.125rem;
-  --tip-type-h2: 1.375rem;
-  --tip-type-h1: 1.75rem;
-  --tip-type-editorial: clamp(2rem, 5vw, 3rem);
-  --tip-type-hero: clamp(2.5rem, 7vw, 5.5rem);
-  --tip-type-stat: clamp(1.5rem, 5vw, 4rem);
-  --tip-leading-body: 1.5;
-  --tip-leading-heading: 1.15;
-
-  --tip-space-1: .25rem; /* 4px */
-  --tip-space-2: .5rem;
-  --tip-space-3: .75rem;
-  --tip-space-4: 1rem;
-  --tip-space-5: 1.25rem;
-  --tip-space-6: 1.5rem;
-  --tip-space-8: 2rem;
-  --tip-space-12: 3rem;
-  --tip-radius-sm: 4px;
-  --tip-radius-md: 8px;
-  --tip-radius-lg: 16px;
-  --tip-radius-xl: 24px;
-  --tip-radius-pill: 999px;
-  --tip-touch-target: 48px;
-  --tip-gutter: 16px;
-  --tip-layout-app: 560px;
-  --tip-layout-game-wide: 920px;
-  --tip-layout-site: 1220px;
-  --tip-shadow-popover: 0 8px 24px rgb(0 0 0 / .16);
-  --tip-motion-fast: 150ms;
-  --tip-motion-standard: 220ms;
-  --tip-safe-top: env(safe-area-inset-top, 0px);
-  --tip-safe-bottom: env(safe-area-inset-bottom, 0px);
-}
-/* Theme aliases pair foreground and background. */
-[data-tip-theme="heritage"] {
-  color-scheme: light;
-  --tip-bg: var(--tip-brand-cream);
-  --tip-surface: var(--tip-brand-paper);
-  --tip-surface-raised: var(--tip-brand-soft);
-  --tip-text: var(--tip-brand-ink);
-  --tip-muted: var(--tip-brand-sage);
-  --tip-heading: var(--tip-brand-deep);
-  --tip-border-subtle: var(--tip-brand-line);
-  --tip-border-control: #79877D;
-  --tip-action-primary: var(--tip-brand-green);
-  --tip-action-text: #FFFFFF;
-  --tip-action-hover: var(--tip-brand-deep);
-  --tip-action-active: var(--tip-brand-forest);
-  --tip-focus: var(--tip-brand-deep);
-  --tip-success: #08763D;
-  --tip-warning: #80500D;
-  --tip-error: #8A332C;
-  --tip-info: #174E75;
-  --tip-verified: #08763D;
-  --tip-disabled-bg: #EEF5F0;
-  --tip-disabled-text: #5B665F;
-}
-[data-tip-theme="competition"] {
-  color-scheme: dark;
-  --tip-bg: var(--tip-wars-bg);
-  --tip-surface: var(--tip-wars-panel);
-  --tip-surface-raised: var(--tip-wars-panel-strong);
-  --tip-text: var(--tip-wars-text);
-  --tip-muted: var(--tip-wars-muted);
-  --tip-heading: var(--tip-wars-text);
-  --tip-border-subtle: #3C4045;
-  --tip-border-control: #899097;
-  --tip-action-primary: var(--tip-accent-gold);
-  --tip-action-text: #181B1E;
-  --tip-action-hover: #E5C681;
-  --tip-action-active: #C9A761;
-  --tip-focus: var(--tip-accent-gold);
-  --tip-success: #65BC93;
-  --tip-warning: #E5C681;
-  --tip-error: #D99187;
-  --tip-info: #9CC7ED;
-  --tip-verified: #65BC93;
-  --tip-disabled-bg: #33383E;
-  --tip-disabled-text: #BFC3C7;
-}
-[data-tip-theme="development"] {
-  color-scheme: dark;
-  --tip-bg: var(--tip-dev-bg);
-  --tip-surface: var(--tip-dev-panel);
-  --tip-surface-raised: var(--tip-dev-panel-strong);
-  --tip-text: var(--tip-dev-text);
-  --tip-muted: var(--tip-dev-muted);
-  --tip-heading: var(--tip-dev-text);
-  --tip-border-subtle: #35453B;
-  --tip-border-control: #829087;
-  --tip-action-primary: var(--tip-accent-lime);
-  --tip-action-text: #102016;
-  --tip-action-hover: #E2F68D;
-  --tip-action-active: #BDD65C;
-  --tip-focus: var(--tip-accent-lime);
-  --tip-success: #65BC93;
-  --tip-warning: #E5C681;
-  --tip-error: #D99187;
-  --tip-info: #9CC7ED;
-  --tip-verified: #65BC93;
-  --tip-disabled-bg: #1A3027;
-  --tip-disabled-text: #9FB0A7;
-}
-/* Opt-in component layer. No global reset. */
-.tip-shell {
-  box-sizing: border-box;
-  min-width: 0;
-  min-height: 100vh; min-height: 100dvh;
-  background: var(--tip-bg); color: var(--tip-text);
-  font: var(--tip-type-body)/var(--tip-leading-body) var(--tip-font-ui);
-}
-.tip-container {
-  box-sizing: border-box; width: 100%;
-  max-width: var(--tip-layout-app);
-  padding-inline: var(--tip-gutter); margin-inline: auto;
-}
-.tip-container--site { max-width: var(--tip-layout-site); }
-.tip-container--game-wide { max-width: var(--tip-layout-game-wide); }
-.tip-card {
-  box-sizing: border-box; min-width: 0;
-  background: var(--tip-surface); color: var(--tip-text);
-  border: 1px solid var(--tip-border-subtle);
-  border-radius: var(--tip-radius-lg); padding: var(--tip-space-4);
-}
-.tip-card--dense { padding: var(--tip-space-3); }
-.tip-stack { display: grid; gap: var(--tip-space-3); min-width: 0; }
-.tip-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tip-space-2); }
-.tip-heading {
-  color: var(--tip-heading); margin: 0;
-  font: 700 var(--tip-type-h1)/var(--tip-leading-heading) var(--tip-font-ui);
-}
-.tip-editorial {
-  color: var(--tip-heading);
-  font: 400 var(--tip-type-editorial)/var(--tip-leading-heading) var(--tip-font-display);
-}
-.tip-muted { color: var(--tip-muted); font-size: var(--tip-type-sm); }
-.tip-number { font-variant-numeric: tabular-nums; }
-.tip-crest-field { display: inline-flex; background: #FFFFFF; border-radius: var(--tip-radius-sm); padding: var(--tip-space-2); }
-.tip-crest { display: block; max-width: 100%; height: auto; object-fit: contain; }
-.tip-button {
-  box-sizing: border-box; display: inline-flex; align-items: center;
-  justify-content: center; gap: var(--tip-space-2);
-  min-height: var(--tip-touch-target); min-width: var(--tip-touch-target);
-  max-width: 100%; padding: var(--tip-space-3) var(--tip-space-4);
-  border: 1px solid transparent; border-radius: var(--tip-radius-md);
-  font: 700 var(--tip-type-body)/1.25 var(--tip-font-ui);
-  text-align: center; text-decoration: none; white-space: normal;
-  cursor: pointer; touch-action: manipulation;
-}
-.tip-button--primary { background: var(--tip-action-primary); color: var(--tip-action-text); }
-.tip-button--secondary { background: var(--tip-surface); color: var(--tip-text); border-color: var(--tip-border-control); }
-.tip-button--ghost { background: transparent; color: var(--tip-text); text-decoration: underline; text-underline-offset: .2em; }
-.tip-button--block { width: 100%; }
-@media (hover: hover) and (pointer: fine) {
-  .tip-button--primary:not(:disabled):not([aria-disabled="true"]):hover { background: var(--tip-action-hover); }
-  .tip-button--secondary:not(:disabled):not([aria-disabled="true"]):hover { background: var(--tip-surface-raised); }
-}
-.tip-button--primary:not(:disabled):not([aria-disabled="true"]):active { background: var(--tip-action-active); }
-.tip-button:disabled, .tip-button[aria-disabled="true"] {
-  background: var(--tip-disabled-bg); color: var(--tip-disabled-text);
-  border-color: var(--tip-border-subtle); cursor: not-allowed;
-}
-.tip-button:focus-visible, .tip-input:focus-visible, .tip-tab:focus-visible,
-.tip-link:focus-visible, .tip-icon-button:focus-visible {
-  outline: 3px solid var(--tip-focus); outline-offset: 3px;
-}
-.tip-field { display: grid; gap: var(--tip-space-2); min-width: 0; }
-.tip-label { color: var(--tip-text); font-size: var(--tip-type-sm); font-weight: 700; }
-.tip-input {
-  box-sizing: border-box; min-width: 0; width: 100%;
-  min-height: var(--tip-touch-target); padding: var(--tip-space-3);
-  border: 1px solid var(--tip-border-control); border-radius: var(--tip-radius-md);
-  color: var(--tip-text); background: var(--tip-surface);
-  font: var(--tip-type-body)/1.4 var(--tip-font-ui);
-}
-.tip-input[aria-invalid="true"] { border-color: var(--tip-error); }
-.tip-input::placeholder { color: var(--tip-muted); }
-.tip-error { color: var(--tip-error); }
-.tip-success { color: var(--tip-success); }
-.tip-warning { color: var(--tip-warning); }
-.tip-info { color: var(--tip-info); }
-.tip-verified { color: var(--tip-verified); }
-.tip-tabs { display: flex; gap: var(--tip-space-2); flex-wrap: wrap; min-width: 0; }
-.tip-tab {
-  box-sizing: border-box; min-height: var(--tip-touch-target);
-  padding: var(--tip-space-2) var(--tip-space-3);
-  background: var(--tip-surface); color: var(--tip-text);
-  border: 1px solid var(--tip-border-control); border-radius: var(--tip-radius-md);
-  font: 600 var(--tip-type-sm)/1.25 var(--tip-font-ui);
-}
-.tip-tab[aria-selected="true"], .tip-tab[aria-pressed="true"] {
-  background: var(--tip-action-primary); color: var(--tip-action-text);
-  border-color: var(--tip-action-primary);
-}
-.tip-table-scroll { overflow-x: auto; max-width: 100%; }
-.tip-table { border-collapse: collapse; width: 100%; font-size: var(--tip-type-sm); }
-.tip-table th, .tip-table td {
-  padding: var(--tip-space-3) var(--tip-space-2);
-  border-bottom: 1px solid var(--tip-border-subtle);
-  text-align: start; vertical-align: top;
-}
-.tip-table .tip-number { text-align: end; white-space: nowrap; }
-.tip-table .tip-player { overflow-wrap: anywhere; min-width: 0; }
-.tip-status {
-  color: var(--tip-text); background: var(--tip-surface-raised);
-  padding: var(--tip-space-2) var(--tip-space-3); border-radius: var(--tip-radius-md);
-}
-.tip-sticky-action {
-  position: sticky; bottom: 0; z-index: 10; background: var(--tip-bg);
-  padding: var(--tip-space-3) var(--tip-gutter)
-           calc(var(--tip-space-3) + var(--tip-safe-bottom));
-  border-top: 1px solid var(--tip-border-subtle);
-}
-@media (min-width: 768px) {
-  .tip-container--site { --tip-gutter: 32px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tip-shell .tip-animated { animation: none !important; transition: none !important; }
-}
-
-
-/* TIP7 — Phase 1 / product-specific layout. Shared tokens above are unchanged. */
-html { background:var(--tip-dev-bg); }
-body { margin:0; }
-*,*::before,*::after { box-sizing:border-box; }
-.shell { --bg:var(--tip-bg); --panel:var(--tip-surface); --panel2:var(--tip-surface-raised); --text:var(--tip-text); --muted:var(--tip-muted); --accent:var(--tip-action-primary); --line:var(--tip-border-subtle); width:100%; max-width:var(--tip-layout-app); margin:auto; padding: max(16px,var(--tip-safe-top)) var(--tip-gutter) max(20px,var(--tip-safe-bottom)); }
-.hidden { display:none!important; }
-button { font:inherit; }
-button:focus-visible,summary:focus-visible { outline:3px solid var(--tip-focus); outline-offset:3px; }
-button { touch-action:manipulation; }
-.brand { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:16px; margin-bottom:20px; border-bottom:1px solid var(--line); }
-.brand-identity { display:flex; gap:10px; align-items:center; min-width:0; }
-.tip-crest { color:var(--accent); flex:none; display:block; }
-.logo { font-weight:800; font-size:1.75rem; line-height:1; letter-spacing:-.045em; }
-.logo b { color:var(--accent); }
-.brand-description { color:var(--muted); font-size:var(--tip-type-xs); margin-top:4px; }
-.iconbtn { font-size:var(--tip-type-sm); padding:8px 12px; flex:none; }
-.eyebrow { font-size:var(--tip-type-xs); color:var(--accent); font-weight:750; line-height:1.35; }
-h1,h2,p { margin:0; }
-h1 { font-size:clamp(1.75rem,6vw,2.25rem); line-height:1.13; letter-spacing:-.035em; }
-h2 { font-size:var(--tip-type-h2); line-height:1.2; letter-spacing:-.02em; }
-p { color:var(--muted); line-height:1.5; }
-.promise { font-size:var(--tip-type-body); color:var(--text); }
-.hero,.welcome-intro { display:grid; gap:8px; margin-bottom:16px; }
-.product-endorsement { font-size:var(--tip-type-xs); color:var(--muted); }
-.today,.welcome-card,.card,.summary,.level-complete { background:var(--panel); border:1px solid var(--line); border-radius:var(--tip-radius-lg); padding:var(--tip-space-4); }
-.today { display:grid; gap:12px; background:linear-gradient(150deg,var(--panel2),var(--panel)); border-color:var(--tip-border-control); }
-.today-top { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
-.today-top h2 { margin-top:5px; font-size:clamp(1.5rem,5vw,2rem); overflow-wrap:anywhere; }
-.pill { flex:none; background:var(--panel2); color:var(--accent); border:1px solid var(--tip-border-control); border-radius:var(--tip-radius-pill); padding:4px 9px; font-size:var(--tip-type-xs); font-weight:700; }
-.meta,.note { color:var(--muted); font-size:var(--tip-type-sm); }
-.primary { width:100%; }
-.stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:16px 0; }
-.stat { min-width:0; border:1px solid var(--line); border-radius:var(--tip-radius-lg); background:var(--panel); padding:10px 12px; }
-.stat strong { display:block; font-size:1.5rem; font-variant-numeric:tabular-nums; line-height:1.25; }
-.stat span { font-size:var(--tip-type-xs); color:var(--muted); overflow-wrap:anywhere; }
-.week { display:grid; gap:12px; margin:20px 0; }
-.week-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-.week-head h2 { font-size:var(--tip-type-lg); }
-.week-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; }
-.daydot { aspect-ratio:1; min-width:0; display:grid; place-items:center; border:1px solid var(--line); border-radius:var(--tip-radius-md); background:var(--panel); font-size:var(--tip-type-sm); color:var(--muted); font-weight:750; }
-.daydot.done { background:var(--accent); color:var(--tip-action-text); border-color:var(--accent); }
-.daydot.todaydot { border:2px solid var(--accent); color:var(--accent); }
-details { background:var(--panel); border:1px solid var(--line); border-radius:var(--tip-radius-lg); overflow:hidden; }
-summary { min-height:48px; cursor:pointer; padding:12px 16px; color:var(--text); font-weight:650; font-size:var(--tip-type-sm); }
-details[open] summary { border-bottom:1px solid var(--line); }
-.week-list,.preview-list { display:grid; gap:0; padding:0 12px; margin:0; }
-.week-row,.preview-row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 0; border-bottom:1px solid var(--line); }
-.week-row:last-child,.preview-row:last-child { border:0; }
-.week-row strong,.preview-row strong { font-size:var(--tip-type-sm); }
-.week-row small { display:block; color:var(--muted); font-size:var(--tip-type-xs); }
-.status { font-size:var(--tip-type-xs); color:var(--muted); font-weight:700; text-align:right; }
-.status.done { color:var(--accent); }
-.preview-list { list-style:none; }
-.preview-row span { font-size:var(--tip-type-xs); color:var(--muted); flex:none; }
-.settings { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 12px; margin:20px 0 8px; }
-.linkbtn { padding:8px 4px; font-size:var(--tip-type-sm); }
-.footer,.review-note { font-size:var(--tip-type-sm); color:var(--muted); }
-.review-note { border-left:3px solid var(--tip-warning); padding:12px; background:var(--panel); border-radius:0 var(--tip-radius-md) var(--tip-radius-md) 0; margin-top:12px; }
-.review-note strong { color:var(--tip-warning); }
-.welcome-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:16px 0; }
-.welcome-mini { padding:12px; }
-.welcome-mini strong { display:block; margin-bottom:4px; }
-.welcome-mini p { font-size:var(--tip-type-sm); }
-.welcome-card { display:grid; gap:12px; }
-.steps { display:grid; gap:8px; }
-.step { display:grid; grid-template-columns:84px minmax(0,1fr); gap:12px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); }
-.step:last-child { border:0; }
-.step strong { font-size:1.2rem; color:var(--accent); line-height:1.2; }
-.step span { color:var(--muted); font-size:var(--tip-type-sm); }
-.foundation-intro { display:grid; gap:6px; }
-.session { display:grid; gap:12px; padding-bottom:8px; }
-.session-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-.session-top .linkbtn { flex:none; }
-.progress-head { display:flex; justify-content:space-between; gap:8px; color:var(--muted); font-size:var(--tip-type-sm); }
-.track { height:7px; background:var(--panel2); border-radius:99px; overflow:hidden; }
-.fill { height:100%; width:0; background:var(--accent); transition:width var(--tip-motion-fast) linear; }
-.phase { display:grid; justify-items:center; gap:4px; padding:12px 0 8px; text-align:center; }
-.counter { color:var(--text); font-size:clamp(4rem,20vw,5.75rem); line-height:.98; letter-spacing:-.055em; font-weight:800; font-variant-numeric:tabular-nums; }
-.unit { color:var(--muted); font-size:var(--tip-type-sm); }
-.session .card { display:grid; gap:10px; }
-.session .card h2 { font-size:clamp(1.35rem,5vw,1.6rem); }
-.how { font-size:var(--tip-type-body); line-height:1.5; color:var(--text); }
-.cue { padding:12px 0 0; border-top:1px solid var(--line); font-size:var(--tip-type-sm); color:var(--muted); }
-.cue strong { color:var(--accent); }
-.next { font-size:var(--tip-type-sm); color:var(--muted); }
-.next strong { color:var(--text); }
-.prepare-state .counter { color:var(--accent); }
-.prepare-state .card { border-color:var(--tip-border-control); }
-.paused-state .phase { background:var(--panel); border-radius:var(--tip-radius-lg); }
-.controls { position:sticky; bottom:0; z-index:5; padding:12px 0 max(12px,var(--tip-safe-bottom)); background:var(--bg); display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:8px; }
-.controls .tip-button { padding:8px 5px; font-size:var(--tip-type-sm); }
-.complete { text-align:center; display:grid; gap:14px; }
-.checkmark { display:grid; place-items:center; width:60px; height:60px; border:2px solid var(--accent); color:var(--accent); border-radius:50%; font-size:2rem; margin:auto; }
-.summary { text-align:left; }
-.summary-line { display:flex; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid var(--line); font-size:var(--tip-type-sm); }
-.summary-line:last-child { border-bottom:0; }
-.summary-line span { color:var(--muted); }
-.summary-line strong { text-align:right; }
-.choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0 8px; }
-.choice { padding:8px 4px; font-size:var(--tip-type-sm); }
-.choice.selected { border-color:var(--accent); background:var(--accent); color:var(--tip-action-text); }
-.fortynine { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin:12px 0; }
-.sq { aspect-ratio:1; border:1px solid var(--line); border-radius:var(--tip-radius-md); background:var(--panel2); }
-.sq.done { background:var(--accent); border-color:var(--accent); }
-.visually-hidden { position:absolute!important; width:1px;height:1px; padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
-@media (max-width:360px) { .brand { gap:6px; } .brand-identity { gap:6px; } .tip-crest { width:32px; height:35px; } .stat { padding:8px; } .pill { padding:4px 6px; } }
-@media (max-height:500px) and (orientation:landscape) { .phase { padding:4px; } .counter { font-size:3.5rem; } .session { gap:8px; } }
-@media(prefers-reduced-motion:reduce) { .fill { transition:none; } }
-
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0C1914">
+<meta name="description" content="TIP7 — Stretch &amp; Strength. Short daily movement circuits for golfers. Prototype content pending professional review.">
+<title>TIP7 — Stretch &amp; Strength | The Irish Par</title>
+<link rel="icon" href="./identity/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="./identity/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="./identity/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./identity/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="TIP7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Irish Par">
+<meta property="og:title" content="TIP7 — Stretch &amp; Strength | The Irish Par">
+<meta property="og:description" content="Stretch &amp; Strength. Short daily movement circuits for golfers. Product preview; professional content review pending.">
+<meta property="og:url" content="https://gavinolearygh.github.io/TIP7_v0.1/">
+<meta property="og:image" content="https://gavinolearygh.github.io/TIP7_v0.1/identity/tip7-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TIP7 — Stretch &amp; Strength | The Irish Par">
+<meta name="twitter:description" content="Stretch &amp; Strength. Short daily movement circuits for golfers. Product preview; professional content review pending.">
+<meta name="twitter:image" content="https://gavinolearygh.github.io/TIP7_v0.1/identity/tip7-share.png">
+<link rel="canonical" href="https://gavinolearygh.github.io/TIP7_v0.1/">
+<link rel="stylesheet" href="./design-v1.1/design.css">
+<link rel="stylesheet" href="./design-v1.1/tip7.css">
+<link rel="stylesheet" href="./design-v1.1/tip-shell-v1.1.css">
 </head>
 <body>
-<main class="shell tip-shell" data-tip-theme="development">
-<header class="brand">
-  <div class="brand-identity"><svg class="tip-crest" viewBox="0 0 24 26" width="40" height="44" aria-hidden="true" focusable="false"><path d="M3 2.5 Q7.5 5.2 12 2.5 Q16.5 5.2 21 2.5 V13 C21 17.8 18.3 20.2 12 24 C5.7 20.2 3 17.8 3 13 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><div><div class="logo" aria-label="TIP7">TIP<b>7</b></div><div class="brand-description">Stretch &amp; Strength</div></div></div>
-  <button type="button" class="iconbtn tip-button tip-button--secondary" id="soundBtn" aria-pressed="true" aria-label="Sound on">Sound on</button>
-</header>
+<div class="app-shell tip-shell" id="appShell" data-session-active="false">
+<header class="tip-app-header" id="appHeader">
+    <div class="tip-app-header__row">
+      <a class="tip-app-header__identity" href="./" id="tipHomeLink" aria-label="TIP7 home">
+        <span class="tip-app-header__mark" aria-hidden="true"><svg viewBox="0 0 24 26" aria-hidden="true" focusable="false"><path d="M3 2.5 Q7.5 5.2 12 2.5 Q16.5 5.2 21 2.5 V13 C21 17.8 18.3 20.2 12 24 C5.7 20.2 3 17.8 3 13 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <span class="tip-app-header__copy"><span class="tip-app-header__name">TIP<strong>7</strong></span><span class="tip-app-header__descriptor">Stretch &amp; Strength</span></span>
+      </a>
+      <button class="tip-app-header__menu" id="tip-products-toggle" type="button" aria-label="Explore TIP products" aria-expanded="false" aria-controls="tip-product-navigation">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+    </div>
+    <nav class="tip-product-nav" id="tip-product-navigation" aria-label="TIP products" hidden>
+      <div class="tip-product-nav__head"><h2>Explore The Irish Par</h2><button class="tip-product-nav__close" type="button" id="tip-products-close" aria-label="Close product navigation">×</button></div>
+      <a class="tip-product-nav__link" href="https://www.theirishpar.com/" data-tip-external><span>The Irish Par<small>Golf. Beyond the Course.</small></span><span aria-hidden="true">↗</span></a>
+      <h3>TIP Games</h3>
+      <a class="tip-product-nav__link" href="https://www.theirishpar.com/DailyChallenge/" data-tip-external><span>TIPDaily<small>Daily Challenge</small></span><span aria-hidden="true">↗</span></a>
+      <a class="tip-product-nav__link" href="https://gavinolearygh.github.io/TIPWars/" data-tip-external><span>TIPWars<small>Golf Strategy Simulation</small></span><span aria-hidden="true">↗</span></a>
+      <h3>TIPOS</h3>
+      <a class="tip-product-nav__link" href="https://gavinolearygh.github.io/TIPOS_V3.0/" data-tip-external><span>TIPCoach<small>Tell · Ask · Explore</small></span><span aria-hidden="true">↗</span></a>
+      <span class="tip-product-nav__link tip-product-nav__current" aria-current="page"><span>TIP7<small>Stretch &amp; Strength</small></span><span class="tip-product-nav__status">Current</span></span>
+      <a class="tip-product-nav__link" href="https://gavinolearygh.github.io/TIP9_v0.1/" data-tip-external><span>TIP9<small>Swing &amp; Skill</small></span><span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+<main class="shell" id="tip7Main">
 <section id="welcome" class="welcome hidden" aria-labelledby="welcomeTitle">
   <div class="welcome-intro"><p class="product-endorsement">TIPOS · Build the Player.</p><h1 id="welcomeTitle" tabindex="-1">Seven minutes for your golf body.</h1><p class="promise">A simple daily circuit to build the habit of working on the physical side of your golf.</p></div>
   <div class="welcome-grid"><div class="welcome-mini tip-card"><strong>Stretch</strong><p>Mobility · Range · Rotation</p></div><div class="welcome-mini tip-card"><strong>Strength</strong><p>Strength · Stability · Balance</p></div></div>
@@ -400,7 +79,7 @@ details[open] summary { border-bottom:1px solid var(--line); }
   <p class="footer">Progress is saved on this browser only. Additional levels are in development.</p>
 </section>
 <section id="session" class="session hidden" aria-labelledby="sessionTitle">
-  <div class="session-top"><h1 id="sessionTitle" tabindex="-1" style="font-size:1.25rem">Today's circuit</h1><button type="button" class="linkbtn tip-button tip-button--ghost" id="exitBtn">End session</button></div>
+  <div class="session-top"><h1 id="sessionTitle" tabindex="-1" style="font-size:1.25rem">Today's circuit</h1><div class="session-tools"><div id="sessionSoundSlot"></div><button type="button" class="linkbtn tip-button tip-button--ghost" id="exitBtn">End session</button></div></div>
   <div class="progress-head"><span id="dayLabel"></span><span id="stepLabel"></span></div>
   <div class="track" id="progressTrack" role="progressbar" aria-label="Circuit progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill tip-animated" id="progressFill"></div></div>
   <div class="phase" id="phaseWrap"><div class="eyebrow" id="phaseLabel">Prepare</div><div class="counter" id="timer" role="timer" aria-live="off">10</div><div class="unit">seconds remaining</div><span class="visually-hidden" id="phaseAnnouncement" role="status" aria-live="polite"></span></div>
@@ -409,7 +88,10 @@ details[open] summary { border-bottom:1px solid var(--line); }
   <p class="footer">Prototype guidance · stop if a movement causes pain.</p>
 </section>
 <section id="complete" class="complete hidden" aria-labelledby="completeTitle"><div class="checkmark" aria-hidden="true">✓</div><div class="eyebrow" id="completeEyebrow"></div><h1 id="completeTitle" tabindex="-1"></h1><p id="completeCopy"></p><div class="summary" id="summary"></div><div id="checkin"><div class="eyebrow">TIP check-in · optional</div><h2 id="checkinQuestion"></h2><div class="choices" id="feelChoices"></div></div><div id="levelCompleteBox" class="level-complete hidden"><div class="eyebrow">Level 1 complete</div><h2>Foundation</h2><p>Seven sessions completed. Further levels are in development.</p><div class="fortynine" id="fortyNine" aria-label="7 of 49 planned sessions completed"></div></div><button type="button" class="primary tip-button tip-button--primary" id="doneBtn">Back to home</button></section>
+<div class="normal-tools" id="normalSoundSlot"><button type="button" class="iconbtn tip-button tip-button--secondary" id="soundBtn" aria-pressed="true" aria-label="Sound on">Sound on</button></div>
+<footer class="master-footer">The Irish Par · Golf. Beyond the Course.</footer>
 </main>
+</div>
 <script>
 const WORK=30,PREP=10,E=(name,how,cue)=>({name,how,cue});
 const days=[
@@ -421,10 +103,11 @@ const days=[
 {dimension:'STRENGTH',theme:'CONTROL',purpose:'Own your movement.',check:'effort',ex:[E('Sit-to-Stand','Sit on a stable chair. Stand without momentum, then lower slowly. No chair? Use a bodyweight squat.','Control both directions.'),E('Wall Push-Up','Use a wall or sturdy elevated surface. Keep your body straight as you lower and press away.','Choose the version you can own.'),E('Dead Bug','Brace on your back and slowly extend opposite arm and leg. Return and switch.','Ribs down. Move slowly.'),E('Reverse Lunge','Step back into a controlled lunge and return. Alternate sides. Hold support if needed.','Quiet upper body.'),E('Side Plank — Knees','Set up on one forearm with knees bent and lift hips. Hold 15 seconds, then switch.','Long line from shoulder to knee.'),E('Single-Leg Glute Bridge','Bridge with one foot planted and the other leg light. Work one side for 15 seconds then switch. Use two feet if needed.','Drive through the heel.'),E('Balance Reach','Stand on one leg. Reach the opposite hand forward as free leg reaches back. Switch halfway.','Own your center.'),E('Wall Sit','Hold a comfortable wall sit while breathing steadily.','Steady legs. Relaxed face.'),E('Bird Dog + Pause','Reach opposite arm and leg, pause one full second, return and switch.','No trunk wobble.'),E('Calf Raise','Rise smoothly to the balls of the feet and lower under control.','Don’t bounce.'),E('Split Squat + Rotation','From a split stance, lower slightly and rotate toward the lead side. Switch halfway.','Stable base. Free chest.'),E('Golf Posture Balance','In golf posture, shift pressure gently lead foot, center, trail foot, center without swaying.','Control the center.')]},
 {dimension:'STRETCH + STRENGTH',theme:'COMPLETE',purpose:'Put the week together.',check:'combo',ex:[E('Cat-Cow','Flow slowly through spinal flexion and extension on hands and knees.','STRETCH · Open the spine.'),E('Golf Posture Squat','Sit into a comfortable athletic squat and stand tall with control.','STRENGTH · Build the legs.'),E('90/90 Hip Switches','Rotate both knees side to side from a seated position.','STRETCH · Open rotation.'),E('Wall Push-Up','Lower your chest toward the wall with a straight body, then press away.','STRENGTH · Upper-body push.'),E('Open Book','Lie on your side, knees together, and open the top arm as chest rotates. Switch halfway.','STRETCH · T-spine rotation.'),E('Glute Bridge','Drive hips upward from the floor, squeeze glutes and lower smoothly.','STRENGTH · Posterior chain.'),E("World's Greatest Stretch",'Use a long lunge with supported rotation. Switch halfway.','STRETCH · Hips + torso.'),E('Bird Dog','Reach opposite arm and leg, pause, return and alternate.','STRENGTH · Core stability.'),E('Ankle Rocks','Guide knee forward over toes with heel grounded. Switch halfway.','STRETCH · Ground connection.'),E('Split Squat','Lower under control in a split stance. Switch legs halfway.','STRENGTH · Lower-body stability.'),E('Golf Posture Separation','For 15 seconds rotate chest over quiet hips. Then for 15 seconds rotate hips beneath a quieter chest.','STRETCH · Separate the pieces.'),E('Full Golf Turn','Take golf posture. Make a slow backswing, move through and finish tall and balanced. Repeat.','Breathe. Turn. Swing free.')]}];
 const $=id=>document.getElementById(id),STORE='tip7_v02';function localDay(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}function dayDiff(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000)}function blank(){return{completed:[],dates:{},feel:{},best:0,lifetime:0,onboarded:false}}function load(){try{return Object.assign(blank(),JSON.parse(localStorage.getItem(STORE)||'{}'))}catch{return blank()}}let state=load(),currentDay=0,step=0,remaining=PREP,phase='prepare',tick=null,paused=false,audioOn=true,audioCtx=null;function save(){localStorage.setItem(STORE,JSON.stringify(state))}function calcStreak(){const ds=[...new Set(Object.values(state.dates))].sort();if(!ds.length)return 0;let s=1;for(let i=ds.length-1;i>0;i--){if(dayDiff(ds[i-1],ds[i])===1)s++;else break}return dayDiff(ds.at(-1),localDay())<=1?s:0}function nextDayIndex(){for(let i=0;i<7;i++)if(!state.completed.includes(i))return i;return 7}function alreadyToday(){return Object.values(state.dates).includes(localDay())}
-function show(id){['welcome','home','session','complete'].forEach(x=>$(x).classList.toggle('hidden',x!==id));const heading=$(id+'Title');if(heading)heading.focus({preventScroll:true});scrollTo(0,0)}function boot(){state=load();if(!state.onboarded){show('welcome')}else{show('home');renderHome()}}function renderHome(){state=load();const streak=calcStreak();state.best=Math.max(state.best||0,streak);save();$('currentStreak').textContent=streak;$('bestStreak').textContent=state.best||0;$('totalDone').textContent=state.lifetime||state.completed.length;const idx=nextDayIndex(),all=idx===7,doneToday=alreadyToday();$('previewDetails').classList.toggle('hidden',all||doneToday);$('previewDetails').open=false;$('previewList').innerHTML=all?'':days[idx].ex.map((ex,i)=>`<li class="preview-row"><strong>${i+1}. ${ex.name}</strong><span>30 sec</span></li>`).join('');$('weekCount').textContent=`${state.completed.length} / 7`;$('weekGrid').innerHTML=days.map((d,i)=>`<div class="daydot ${state.completed.includes(i)?'done':i===idx&&!doneToday?'todaydot':'locked'}">${state.completed.includes(i)?'✓':i+1}</div>`).join('');$('weekList').innerHTML=days.map((d,i)=>`<div class="week-row"><div><strong>DAY ${i+1} · ${d.dimension}</strong><small>${d.theme} — ${d.purpose}</small></div><div class="status ${state.completed.includes(i)?'done':''}">${state.completed.includes(i)?'DONE':i===idx&&!doneToday?'TODAY':'LOCKED'}</div></div>`).join('');if(all){$('todayLabel').textContent='LEVEL 1 COMPLETE';$('todayTitle').textContent='FOUNDATION ✓';$('todayPurpose').textContent='Seven days completed. The habit has started.';$('todayPill').textContent='7 / 7';$('todayMeta').textContent='Level 2 will build from here.';$('startBtn').textContent='LEVEL 1 COMPLETE';$('startBtn').disabled=true;$('homeNote').textContent=`Best streak: ${state.best||streak} days`;}else if(doneToday){const d=days[idx];$('todayLabel').textContent=`NEXT · DAY ${idx+1} · ${d.dimension}`;$('todayTitle').textContent=d.theme;$('todayPurpose').textContent='Today’s work is done.';$('todayPill').textContent='TOMORROW';$('todayMeta').textContent='The next circuit unlocks on your next calendar day.';$('startBtn').textContent='DONE FOR TODAY ✓';$('startBtn').disabled=true;$('homeNote').textContent=`${streak} day streak · Keep it alive tomorrow.`;}else{const d=days[idx];$('todayLabel').textContent=`DAY ${idx+1} · ${d.dimension}`;$('todayTitle').textContent=d.theme;$('todayPurpose').textContent=d.purpose;$('todayPill').textContent='TODAY';$('todayMeta').textContent='12 movements · 8 min including preparation';$('startBtn').textContent=`START DAY ${idx+1}`;$('startBtn').disabled=false;$('homeNote').textContent=idx===0?'One circuit today. That’s the job.':`${streak} day streak · Keep it alive.`;}}
+function show(id){['welcome','home','session','complete'].forEach(x=>$(x).classList.toggle('hidden',x!==id));const active=id==='session';$('appShell').dataset.sessionActive=String(active);$('appHeader').hidden=active;$('tip-products-toggle').setAttribute('aria-expanded','false');$('tip-product-navigation').hidden=true;$(active?'sessionSoundSlot':'normalSoundSlot').appendChild($('soundBtn'));const heading=$(id+'Title');if(heading)heading.focus({preventScroll:true});scrollTo(0,0)}function boot(){state=load();if(!state.onboarded){show('welcome')}else{show('home');renderHome()}}function renderHome(){state=load();const streak=calcStreak();state.best=Math.max(state.best||0,streak);save();$('currentStreak').textContent=streak;$('bestStreak').textContent=state.best||0;$('totalDone').textContent=state.lifetime||state.completed.length;const idx=nextDayIndex(),all=idx===7,doneToday=alreadyToday();$('previewDetails').classList.toggle('hidden',all||doneToday);$('previewDetails').open=false;$('previewList').innerHTML=all?'':days[idx].ex.map((ex,i)=>`<li class="preview-row"><strong>${i+1}. ${ex.name}</strong><span>30 sec</span></li>`).join('');$('weekCount').textContent=`${state.completed.length} / 7`;$('weekGrid').innerHTML=days.map((d,i)=>`<div class="daydot ${state.completed.includes(i)?'done':i===idx&&!doneToday?'todaydot':'locked'}">${state.completed.includes(i)?'✓':i+1}</div>`).join('');$('weekList').innerHTML=days.map((d,i)=>`<div class="week-row"><div><strong>DAY ${i+1} · ${d.dimension}</strong><small>${d.theme} — ${d.purpose}</small></div><div class="status ${state.completed.includes(i)?'done':''}">${state.completed.includes(i)?'DONE':i===idx&&!doneToday?'TODAY':'LOCKED'}</div></div>`).join('');if(all){$('todayLabel').textContent='LEVEL 1 COMPLETE';$('todayTitle').textContent='FOUNDATION ✓';$('todayPurpose').textContent='Seven days completed. The habit has started.';$('todayPill').textContent='7 / 7';$('todayMeta').textContent='Level 2 will build from here.';$('startBtn').textContent='LEVEL 1 COMPLETE';$('startBtn').disabled=true;$('homeNote').textContent=`Best streak: ${state.best||streak} days`;}else if(doneToday){const d=days[idx];$('todayLabel').textContent=`NEXT · DAY ${idx+1} · ${d.dimension}`;$('todayTitle').textContent=d.theme;$('todayPurpose').textContent='Today’s work is done.';$('todayPill').textContent='TOMORROW';$('todayMeta').textContent='The next circuit unlocks on your next calendar day.';$('startBtn').textContent='DONE FOR TODAY ✓';$('startBtn').disabled=true;$('homeNote').textContent=`${streak} day streak · Keep it alive tomorrow.`;}else{const d=days[idx];$('todayLabel').textContent=`DAY ${idx+1} · ${d.dimension}`;$('todayTitle').textContent=d.theme;$('todayPurpose').textContent=d.purpose;$('todayPill').textContent='TODAY';$('todayMeta').textContent='12 movements · 8 min including preparation';$('startBtn').textContent=`START DAY ${idx+1}`;$('startBtn').disabled=false;$('homeNote').textContent=idx===0?'One circuit today. That’s the job.':`${streak} day streak · Keep it alive.`;}}
 function beep(freq=700,dur=.12,vol=.14){if(!audioOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=freq;o.connect(g);g.connect(audioCtx.destination);g.gain.setValueAtTime(vol,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.start();o.stop(audioCtx.currentTime+dur)}catch{}if(navigator.vibrate)navigator.vibrate(30)}function startSession(){currentDay=nextDayIndex();if(currentDay>6||alreadyToday())return;step=0;phase='prepare';remaining=PREP;paused=false;show('session');renderSession();clearInterval(tick);tick=setInterval(runTick,1000);beep(520,.08)}function renderSession(){const d=days[currentDay],ex=d.ex[step],prep=phase==='prepare';$('session').classList.toggle('paused-state',paused);$('session').classList.toggle('prepare-state',prep);$('session').classList.toggle('work-state',!prep);$('dayLabel').textContent=`DAY ${currentDay+1} · ${d.dimension} · ${d.theme}`;$('stepLabel').textContent=`${step+1} / 12`;$('timer').textContent=remaining;$('phaseLabel').textContent=paused?'Paused · '+(prep?'Prepare':'Work'):(prep?'Prepare':'Work');const message=$('phaseLabel').textContent+' · '+ex.name;if($('phaseAnnouncement').textContent!==message)$('phaseAnnouncement').textContent=message;$('exerciseName').textContent=ex.name;$('exerciseHow').textContent=ex.how;$('exerciseCue').innerHTML=`<strong>CUE</strong> · ${ex.cue}`;$('nextUp').innerHTML=prep?'GET READY · Work starts automatically.':d.ex[step+1]?`NEXT · <strong>${d.ex[step+1].name}</strong>`:'FINAL MOVE';const completed=step+(prep?0:(WORK-remaining)/WORK);const percent=Math.min(100,completed/12*100);$('progressFill').style.width=`${percent}%`;$('progressTrack').setAttribute('aria-valuenow',String(Math.round(percent)));$('pauseBtn').textContent=paused?'Resume':'Pause'}function runTick(){if(paused)return;remaining--;if(phase==='prepare'&&remaining>0&&remaining<=3)beep(480,.04,.06);if(remaining<=0){if(phase==='prepare'){phase='work';remaining=WORK;beep(900,.14)}else{if(step===11){finishSession();return}step++;phase='prepare';remaining=PREP;beep(650,.10)}}renderSession()}
 function finishSession(){clearInterval(tick);tick=null;beep(1000,.18);setTimeout(()=>beep(1250,.2),180);if(!state.completed.includes(currentDay)){state.completed.push(currentDay);state.completed.sort((a,b)=>a-b);state.dates[currentDay]=localDay();state.lifetime=(state.lifetime||0)+1;state.best=Math.max(state.best||0,calcStreak());save()}renderComplete()}function renderComplete(){show('complete');const d=days[currentDay],streak=calcStreak(),levelDone=state.completed.length===7;$('completeEyebrow').textContent=levelDone?'LEVEL 1 COMPLETE':`DAY ${currentDay+1} COMPLETE`;$('completeTitle').textContent=levelDone?'FOUNDATION ✓':'You showed up.';$('completeCopy').textContent=levelDone?'Seven sessions completed. The habit has started.':'Today’s work is done.';$('summary').innerHTML=`<div class="summary-line"><span>Today</span><strong>${d.dimension} · ${d.theme}</strong></div><div class="summary-line"><span>Level</span><strong>${state.completed.length} / 7</strong></div><div class="summary-line"><span>Current streak</span><strong>${streak}</strong></div><div class="summary-line"><span>Best streak</span><strong>${state.best}</strong></div>`;const opts=d.check==='effort'?['Easy','Right','Hard']:d.check==='combo'?['Tired','Good','Strong']:['Tighter','Same','Looser'];$('checkinQuestion').textContent=d.check==='effort'?'How did that feel?':d.check==='combo'?'How do you feel after Level 1?':'How do you feel?';$('feelChoices').innerHTML=opts.map(x=>`<button class="choice tip-button tip-button--secondary" aria-pressed="false" data-feel="${x}">${x}</button>`).join('');document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{document.querySelectorAll('.choice').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false')});b.classList.add('selected');b.setAttribute('aria-pressed','true');state.feel[currentDay]=b.dataset.feel;save()});$('levelCompleteBox').classList.toggle('hidden',!levelDone);if(levelDone)$('fortyNine').innerHTML=Array.from({length:49},(_,i)=>`<div class="sq ${i<7?'done':''}"></div>`).join('')}
-$('welcomeBtn').onclick=()=>{state.onboarded=true;save();show('home');renderHome();scrollTo(0,0)};$('howBtn').onclick=()=>{$('welcomeBtn').textContent='Back to home';show('welcome')};$('startBtn').onclick=startSession;$('pauseBtn').onclick=()=>{paused=!paused;renderSession()};$('skipBtn').onclick=()=>{if(phase==='prepare'){phase='work';remaining=WORK;beep(900,.08)}else if(step===11){finishSession();return}else{step++;phase='prepare';remaining=PREP;beep(650,.07)}renderSession()};$('backBtn').onclick=()=>{if(phase==='work'){phase='prepare';remaining=PREP}else if(step>0){step--;phase='prepare';remaining=PREP}renderSession()};$('soundBtn').onclick=()=>{audioOn=!audioOn;$('soundBtn').textContent=audioOn?'Sound on':'Muted';$('soundBtn').setAttribute('aria-pressed',String(audioOn));$('soundBtn').setAttribute('aria-label',audioOn?'Sound on':'Sound muted');if(audioOn)beep(650,.06)};$('exitBtn').onclick=()=>{const wasPaused=paused;paused=true;renderSession();if(confirm('End this session? Today will remain unfinished.')){clearInterval(tick);tick=null;show('home');renderHome()}else{paused=wasPaused;renderSession()}};$('doneBtn').onclick=()=>{show('home');renderHome();scrollTo(0,0)};$('resetBtn').onclick=()=>{if(confirm('Reset all TIP7 prototype progress?')){localStorage.removeItem(STORE);state=load();boot()}};document.addEventListener('visibilitychange',()=>{if(document.hidden&&tick!==null){paused=true;renderSession()}else if(!document.hidden&&tick===null&&!$('home').classList.contains('hidden')){renderHome()}});boot();
+$('tipHomeLink').onclick=event=>{event.preventDefault();if(tick!==null)return;if(state.onboarded){show('home');renderHome()}else show('welcome')};$('welcomeBtn').onclick=()=>{state.onboarded=true;save();show('home');renderHome();scrollTo(0,0)};$('howBtn').onclick=()=>{$('welcomeBtn').textContent='Back to home';show('welcome')};$('startBtn').onclick=startSession;$('pauseBtn').onclick=()=>{paused=!paused;renderSession()};$('skipBtn').onclick=()=>{if(phase==='prepare'){phase='work';remaining=WORK;beep(900,.08)}else if(step===11){finishSession();return}else{step++;phase='prepare';remaining=PREP;beep(650,.07)}renderSession()};$('backBtn').onclick=()=>{if(phase==='work'){phase='prepare';remaining=PREP}else if(step>0){step--;phase='prepare';remaining=PREP}renderSession()};$('soundBtn').onclick=()=>{audioOn=!audioOn;$('soundBtn').textContent=audioOn?'Sound on':'Muted';$('soundBtn').setAttribute('aria-pressed',String(audioOn));$('soundBtn').setAttribute('aria-label',audioOn?'Sound on':'Sound muted');if(audioOn)beep(650,.06)};$('exitBtn').onclick=()=>{const wasPaused=paused;paused=true;renderSession();if(confirm('End this session? Today will remain unfinished.')){clearInterval(tick);tick=null;show('home');renderHome()}else{paused=wasPaused;renderSession()}};$('doneBtn').onclick=()=>{show('home');renderHome();scrollTo(0,0)};$('resetBtn').onclick=()=>{if(confirm('Reset all TIP7 prototype progress?')){localStorage.removeItem(STORE);state=load();boot()}};document.addEventListener('visibilitychange',()=>{if(document.hidden&&tick!==null){paused=true;renderSession()}else if(!document.hidden&&tick===null&&!$('home').classList.contains('hidden')){renderHome()}});boot();
 </script>
+<script defer src="./design-v1.1/product-nav.js"></script>
 </body>
 </html>

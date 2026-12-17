@@ -1,0 +1,29 @@
+name: TIP7 V1.1 regression
+on:
+  push:
+    branches: ['tip7-v1.1-validation']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Source regression
+        run: node tests/regression.mjs
+      - name: Install browser test dependency
+        run: npm install --no-save --no-package-lock playwright@1.51.1 && npx playwright install --with-deps chromium
+      - name: Browser regression
+        run: node tests/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tip7-v1.1-browser-evidence
+          path: test-artifacts/

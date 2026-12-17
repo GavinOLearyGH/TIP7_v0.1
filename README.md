@@ -1,4 +1,4 @@
-# TIP7 v0.3 — 2027 brand alignment
+# TIP7 v0.4 — 2027 design system 1.1.0
 
 A deliberately simple, phone-first prototype of **TIP7: seven minutes a day of Stretch + Strength for golfers**.
 
@@ -46,7 +46,7 @@ A **Reset prototype progress** control remains for preview testing and requires 
 
 ## Running it
 
-`index.html` has no dependencies and no build step. Open it directly in a browser, or publish the `main` branch with GitHub Pages using the repository root as the Pages source.
+`index.html` uses locally vendored shared CSS and navigation JavaScript; no build step or cross-product runtime dependency. Open it directly in a browser, or publish the `main` branch with GitHub Pages using the repository root as the Pages source.
 
 All prototype progress is stored locally in browser `localStorage`.
 
@@ -67,3 +67,7 @@ The guided sequence is **8:00** when uninterrupted: 12 × 30 seconds of work, 11
 - **QA:** 26 source-level checks passed using a simulated DOM, storage, local dates and timer ticks (not a browser/device test). Verified onboarding, movement count and unchanged catalog, session transitions, pause/resume, background pause, confirmed/cancelled early exit, 480 uninterrupted ticks, check-in, same-day lock, reload of progress, next-day unlock, missed day, all-seven completion, sound toggle, how-to return and reset. No missing static element references or duplicate IDs.
 - **Not tested:** actual mobile/desktop browser rendering, real audio/haptics, timer drift under browser throttling, zoom/reflow, screen reader and final accessibility audit; the remote device test environment was unavailable. Preview only; no production/commercial release approval or professional approval is implied. Retain existing skip completion semantics pending Phase 2 product decision. Exercise demonstration media, content versioning and professional review deferred. No changes to TheIrishPar.com.
 - **Rollback:** baseline main commit `c704fc9a93e550c4e10331b772eeb25b7299711c`; revert the Phase 1 commit if necessary. No migration or backend required.
+
+## V1.1 experience alignment
+
+Pinned TIPCoach header, navigation, original identity assets and Development theme. Normal header matches the shared contract; during active sessions the header is compact and Sound remains accessible. The seven-day programme and local progress schema are unchanged. See [the V1.1 compliance assessment](docs/V1.1-compliance.md) and regression tests. Preview only; no professionally validated exercise claims.
