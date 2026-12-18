@@ -1,0 +1,31 @@
+name: TIPmas preview routing validation
+on:
+  push:
+    branches: [tipmas-preview-routing]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/tipcore-phase4-integrity.mjs
+      - name: Source regression
+        run: node tests/regression.mjs
+      - name: Install browser test dependency
+        run: npm install --no-save --no-package-lock playwright@1.51.1 && npx playwright install --with-deps chromium
+      - name: Browser regression
+        run: node tests/browser.mjs
+      - name: Verify Pages-only TIPDaily discovery and live fallback
+        run: node tests/tipmas-preview-routing.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tip7-v1.1-browser-evidence
+          path: test-artifacts/
