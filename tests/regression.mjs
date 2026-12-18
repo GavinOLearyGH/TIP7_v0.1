@@ -56,17 +56,4 @@ return {variant,checks,days:JSON.stringify(api.days)};
 
 const old=execFileSync('git',['show','e3630ef524a2275daf6d459480dce76d194bff5b:index.html'],{encoding:'utf8'});const html=fs.readFileSync('index.html','utf8');const nav=fs.readFileSync('design-v1.1/product-nav.js','utf8');const base=executeSuite(old,'','baseline'),next=executeSuite(html,nav,'updated');assert.equal(base.days,next.days,'Exercise catalog byte-equivalent after parsing');for(const x of [base,next])console.log(x.variant+': '+x.checks.length+' passed');
 
- // The unchanged live URL is the no-script and non-Pages fallback; Pages gets the test build only.
- {
-  const code=html.match(/<script data-tip-preview-navigation>([\s\S]*?)<\/script>/)[1];
-  const live='https://www.theirishpar.com/DailyChallenge/',preview='https://gavinolearygh.github.io/TIPOS_V3.0/daily-challenge/';
-  for(const [hostname,expected] of [['gavinolearygh.github.io',preview],['www.theirishpar.com',live],['theirishpar.com',live],['localhost',live],['gavinolearygh.github.io.example.net',live]]){
-   const link={href:live,setAttribute(key,value){if(key!=='href')throw Error(key);this.href=value;}};
-   new Function('location','document',code)({hostname},{querySelector:selector=>{
-     if(selector!=='#tip-product-navigation a[data-tip-external][href="'+live+'"]')throw Error(selector);
-     return link;
-   }});
-   if(link.href!==expected)throw Error('Incorrect TIPDaily navigation for '+hostname);
-  }
-  console.log('PASS TIPDaily Pages-only preview link and production fallback');
- }
+ // Navigation is validated against the pinned Master Product Registry in the Phase 4 integrity test.

@@ -1,0 +1,3 @@
+# Phase 4 — navigation-only adoption
+
+Baseline: a5a31eb4eeca4b4b218e45b5a5d81c4d14ba1d0f. TIPCore 0.1.0 / Registry 1.0.0 / Design System 1.1.0, pinned to the approved TIPDots foundation. Public menu uses official destinations, including TIPDaily's live landing page. Test routes remain catalogued in the Registry; no live application or service is changed. Existing header and app-specific disclosure, draft/session guards, and storage remain unchanged. Static fallback is registry-derived and tested; the host adapter fills the catalog from the shared renderer at runtime. The local vendor pin is verified by Git blob hashes. Independent preview release only. Rollback: revert the navigation-only commit (do not reset gameplay or stored data).
