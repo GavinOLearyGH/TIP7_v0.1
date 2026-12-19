@@ -6,6 +6,8 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 
+// Strip only the audited 0.1.5 registry and import-query changes when comparing older release snapshots.
+const beforeBrand=(f,s)=>f==='tipcore-entry.mjs'?s.replace('./tipcore-panel.mjs?v=brand015','./tipcore-panel.mjs'):f==='tipcore-panel.mjs'?s.replace('TIPCore 0.1.5 / Registry 1.2.0','TIPCore 0.1.3 / Registry 1.1.0').replaceAll('vendor/tipcore-0.1.5/registry/','vendor/tipcore-0.1.3/registry/').replace('panel.dataset.tipcore="0.1.5"','panel.dataset.tipcore="0.1.3"'):s;
 const baseline='bb6d3a9a82edddf4e24f42f3adadab4cd07238ad';
 const script=s=>[...s.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)[1];
 const baselineHtml=execFileSync('git',['show',baseline+':index.html'],{encoding:'utf8'});
@@ -14,7 +16,7 @@ assert.equal(script(html),script(baselineHtml),'Inline movement engine and 84 pl
 assert.equal(createHash('sha256').update(script(html)).digest('hex'),'5ebab5046a6ece14504bf9db9ba3f1d061152c2206ad311486a65520f5c80bee');
 if(process.argv.includes('--source-only')){console.log('PASS exact engine hash');process.exit(0)}
 for(const f of ['coach-handoff.js','tipcore-entry.mjs','tipcore-panel.mjs','design-v1.1/product-nav.js','vendor/tipcore-0.1.4/design/focus.css']){
- assert.equal(readFileSync(f,'utf8'),execFileSync('git',['show',baseline+':'+f],{encoding:'utf8'}),f+' unchanged');
+ assert.equal(beforeBrand(f,readFileSync(f,'utf8')),execFileSync('git',['show',baseline+':'+f],{encoding:'utf8'}),f+' unchanged');
 }
 const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.png':'image/png','.ico':'image/x-icon'};
 const server=createServer((req,res)=>{

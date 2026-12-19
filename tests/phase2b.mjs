@@ -6,13 +6,15 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 
+// Strip only the audited 0.1.5 registry and import-query changes when comparing older release snapshots.
+const beforeBrand=(f,s)=>f==='tipcore-entry.mjs'?s.replace('./tipcore-panel.mjs?v=brand015','./tipcore-panel.mjs'):f==='tipcore-panel.mjs'?s.replace('TIPCore 0.1.5 / Registry 1.2.0','TIPCore 0.1.3 / Registry 1.1.0').replaceAll('vendor/tipcore-0.1.5/registry/','vendor/tipcore-0.1.3/registry/').replace('panel.dataset.tipcore="0.1.5"','panel.dataset.tipcore="0.1.3"'):s;
 const baseline='04139cca68dddf663f67ce3663cac1c3767a7827';
 const html=readFileSync('index.html','utf8');
 const script=s=>s.match(/<script>([\s\S]*?)<\/script>/)[1];
 const old=f=>execFileSync('git',['show',baseline+':'+f]);
 assert.equal(script(html),script(old('index.html').toString()));
 assert.equal(createHash('sha256').update(script(html)).digest('hex'),'5ebab5046a6ece14504bf9db9ba3f1d061152c2206ad311486a65520f5c80bee');
-for(const f of ['daily-movement.js','design-v1.1/daily-movement.css','coach-handoff.js','tipcore-entry.mjs','tipcore-panel.mjs','vendor/tipcore-0.1.4/design/focus.css']) assert.deepEqual(readFileSync(f),old(f),f+' unchanged');
+for(const f of ['daily-movement.js','design-v1.1/daily-movement.css','coach-handoff.js','tipcore-entry.mjs','tipcore-panel.mjs','vendor/tipcore-0.1.4/design/focus.css']) assert.equal(beforeBrand(f,readFileSync(f,'utf8')),old(f).toString('utf8'),f+' unchanged except exact brand registry pin');
 const days=new Function(script(html).split('const $=')[0]+';return days;')();
 const cues={
  '0:1':'Switch sides','0:3':'Switch sides','0:5':'Switch sides','1:10':'Switch sides',
