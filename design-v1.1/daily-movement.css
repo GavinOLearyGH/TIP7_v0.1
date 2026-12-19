@@ -46,7 +46,7 @@
 .session .session-tools .linkbtn { margin-left:0; padding-inline:8px; }
 .session .active-movement { font-size:clamp(1.45rem,6vw,2rem); text-align:center; line-height:1.15; margin:4px 0 0; }
 .session .phase { background:var(--panel); border:1px solid var(--line); border-radius:var(--tip-radius-lg); padding:10px 6px; gap:3px; }
-.session .phase .eyebrow { font-size:var(--tip-type-body); text-transform:uppercase; letter-spacing:.03em; }
+.session .phase .eyebrow { font-size:var(--tip-type-body); letter-spacing:.03em; }
 .session .counter { font-size:clamp(4.75rem,22vw,6.5rem); line-height:.95; }
 .session.prepare-state .phase { border-color:var(--tip-border-control); }
 .session.work-state .phase { border-color:var(--accent); }
