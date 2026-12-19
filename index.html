@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-tip7-experience="2a.1" data-tip-focus="0.1.4" lang="en" data-tip-theme="development" data-tip-design-version="1.1.0">
+<html data-tip7-experience="2b" data-tip-focus="0.1.4" lang="en" data-tip-theme="development" data-tip-design-version="1.1.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -31,6 +31,7 @@
 <style>.coach-handoff-note{display:grid;gap:8px;padding:14px;border:1px solid var(--tip-border-control);border-radius:var(--tip-radius-md);margin:12px 0;line-height:1.4}.coach-handoff-note p,.coach-handoff-note li{font-size:.875rem;color:var(--tip-muted)}.coach-handoff-note ul{margin:0;padding-left:20px}.coach-handoff-note[hidden]{display:none!important}.coach-handoff-note a{display:flex;align-items:center;justify-content:center;min-height:48px}</style>
 
 <link rel="stylesheet" href="./design-v1.1/daily-movement.css?v=2a.1">
+<link rel="stylesheet" href="./design-v1.1/guided-movement.css?v=2b">
 <link rel="stylesheet" href="./vendor/tipcore-0.1.4/design/focus.css">
 </head>
 <body>
@@ -100,12 +101,13 @@
     <h2>Have ready</h2>
     <ul class="prep-list" id="prepRequirements"></ul>
     <p class="meta">Preparation notes reflect the current prototype circuit.</p>
-    <div class="prep-sound"><div><strong>Sound cues</strong><p class="meta">Hear when preparation and movement change.</p></div><div id="setupSoundSlot"></div></div>
+    <div class="prep-sound"><div><strong>Sound cues</strong><p class="meta">Hear when preparation and movement change, including halfway cues for movements that call for a switch.</p></div><div id="setupSoundSlot"></div></div>
+    <div class="prep-sound" id="voiceSettings"><div><strong>Spoken guidance</strong><p class="meta" id="voiceStatus">Optional movement names and cues, using your device’s available voice.</p></div><button type="button" class="tip-button tip-button--secondary iconbtn" id="voiceBtn" aria-pressed="false">Voice off</button></div>
   </article>
   <div class="tip-card preparation-card">
     <h2>How the session works</h2>
     <div class="prep-timing"><div><strong>10 sec</strong><span>Prepare</span></div><div><strong>30 sec</strong><span>Movement</span></div><div><strong>12</strong><span>Movements</span></div></div>
-    <p class="meta">8 minutes including preparation. The countdown begins when you press Begin session.</p>
+    <p class="meta">8 minutes including preparation. The countdown begins when you press Begin session. Keep the screen where you can glance at it; the circuit advances automatically.</p>
   </div>
   <details id="previewDetails"><summary>View all 12 movements</summary><ol class="preview-list" id="previewList"></ol></details>
   <p class="review-note"><strong>Prototype content · Professional review pending.</strong> Work through a comfortable, pain-free range; stop any movement that causes pain. TIP7 is not medical or rehabilitation advice.</p>
@@ -113,7 +115,7 @@
 </section>
 <section id="library" class="daily-page hidden" aria-labelledby="libraryTitle">
   <button class="tip-button tip-button--ghost daily-back" type="button" id="libraryBack">‹ Back</button>
-  <div class="daily-heading"><h1 id="libraryTitle" tabindex="-1">Movement library</h1><p>Explore the movements in Foundation and see how each is performed. This is a reference, not a separate timed session.</p></div>
+  <div class="daily-heading"><h1 id="libraryTitle" tabindex="-1">Movement library</h1><p>Explore the existing written movement instructions. Demonstration media and professional review are pending. This is a reference, not a separate timed session.</p></div>
   <label for="movementSearch" class="daily-label">Find a movement</label>
   <input type="search" id="movementSearch" class="daily-search" placeholder="Search movements, e.g. rotation" autocomplete="off">
   <p class="meta" id="movementCount" role="status"></p>
@@ -129,12 +131,27 @@
   <p class="footer">Progress is saved on this browser only. Additional levels are in development.</p>
 </section>
 <section id="session" class="session hidden" aria-labelledby="sessionTitle">
-  <div class="session-top"><h1 id="sessionTitle" tabindex="-1" style="font-size:1.25rem">Today's circuit</h1><div class="session-tools"><div id="sessionSoundSlot"></div><button type="button" class="linkbtn tip-button tip-button--ghost" id="exitBtn">End session</button></div></div>
-  <div class="progress-head"><span id="dayLabel"></span><span id="stepLabel"></span></div>
-  <div class="track" id="progressTrack" role="progressbar" aria-label="Circuit progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill tip-animated" id="progressFill"></div></div>
-  <h2 class="active-movement" id="exerciseName"></h2>
-  <div class="phase" id="phaseWrap"><div class="eyebrow" id="phaseLabel">Prepare</div><div class="counter" id="timer" role="timer" aria-live="off">10</div><div class="unit">seconds remaining</div><span class="visually-hidden" id="phaseAnnouncement" role="status" aria-live="polite"></span></div>
-  <article class="card"><div class="how" id="exerciseHow"></div><div class="cue" id="exerciseCue"></div><div class="next" id="nextUp"></div></article>
+  <div class="session-top"><h1 id="sessionTitle" tabindex="-1">Today's circuit</h1><div class="session-tools"><div id="sessionSoundSlot"></div><button type="button" class="linkbtn tip-button tip-button--ghost" id="exitBtn">End session</button></div></div>
+  <div class="guided-progress">
+    <div class="progress-head"><span id="dayLabel"></span><span id="stepLabel"></span></div>
+    <div class="track" id="progressTrack" role="progressbar" aria-label="Circuit progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill tip-animated" id="progressFill"></div></div>
+    <p class="guided-total">Circuit time left <strong id="circuitTime">8:00</strong></p>
+  </div>
+  <div class="guided-body">
+    <div class="guided-clock">
+      <h2 class="active-movement" id="exerciseName"></h2>
+      <div class="phase" id="phaseWrap"><div class="eyebrow" id="phaseLabel">Prepare</div><div class="counter" id="timer" role="timer" aria-live="off">10</div><div class="unit">seconds remaining</div>
+        <div class="guided-phase-meter" aria-hidden="true"><div id="phaseFill"></div></div>
+        <p id="phaseHint" class="guided-phase-hint">Starts automatically</p>
+        <span class="visually-hidden" id="phaseAnnouncement" role="status" aria-live="polite"></span>
+        <span class="visually-hidden" id="halfwayAnnouncement" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+    <article class="card guided-instructions" aria-label="Movement instructions">
+      <h3>How to move</h3><div class="how" id="exerciseHow"></div><div class="cue" id="exerciseCue"></div>
+      <div class="next" id="nextUp"></div>
+    </article>
+  </div>
   <div class="controls"><button type="button" class="secondary tip-button tip-button--secondary" id="backBtn">Previous</button><button type="button" class="pause tip-button tip-button--primary" id="pauseBtn">Pause</button><button type="button" class="secondary tip-button tip-button--secondary" id="skipBtn">Next</button></div>
   <p class="footer">Prototype guidance · stop if a movement causes pain.</p>
 </section>
@@ -161,6 +178,7 @@ $('tipHomeLink').onclick=event=>{event.preventDefault();if(tick!==null)return;if
 </script>
 <script src="./coach-handoff.js?v=4d"></script>
 <script src="./daily-movement.js?v=2a.1"></script>
+<script src="./guided-movement.js?v=2b"></script>
 <script defer src="./design-v1.1/product-nav.js"></script>
 <script type="module" src="./tipcore-entry.mjs?v=phase5"></script>
 </body>

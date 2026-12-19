@@ -1,0 +1,78 @@
+/* TIP7 Phase 2B — locally scoped guided movement layout. Shared shell unchanged. */
+.app-shell[data-session-active="true"] .shell {
+  padding-top:max(8px,var(--tip-safe-top));
+  padding-bottom:max(8px,var(--tip-safe-bottom));
+}
+#session {
+  min-height:calc(100dvh - max(8px,var(--tip-safe-top)) - max(8px,var(--tip-safe-bottom)));
+  display:flex; flex-direction:column; gap:10px; padding-bottom:0;
+}
+#session.hidden { display:none!important; }
+#session .session-top { gap:4px 8px; }
+#session .session-top h1 { font-size:1.125rem; letter-spacing:-.02em; }
+#session .session-tools { flex:0 1 auto; margin-left:auto; gap:4px; }
+#session .session-tools .tip-button { min-height:48px; padding:6px 8px; font-size:var(--tip-type-xs); }
+#session .progress-head { align-items:baseline; font-size:var(--tip-type-xs); flex-wrap:wrap; gap:2px 8px; }
+#session #dayLabel { flex:1 1 120px; overflow-wrap:anywhere; }
+#session #stepLabel { font-weight:700; color:var(--text); }
+#session .guided-progress { display:grid; gap:4px; }
+#session .guided-progress .track { height:5px; }
+#session .guided-total { font-size:var(--tip-type-xs); display:flex; align-items:baseline; justify-content:space-between; gap:6px; }
+#session .guided-total strong { color:var(--text); font-variant-numeric:tabular-nums; }
+#session .guided-body { display:grid; gap:10px; min-width:0; }
+#session .guided-clock { display:grid; gap:6px; min-width:0; }
+#session .active-movement {
+  color:var(--text); font-size:clamp(1.45rem,6vw,2rem); line-height:1.12;
+  margin:0; min-height:2.24em; display:grid; align-content:center; overflow-wrap:anywhere;
+}
+#session .phase { padding:10px 12px; gap:4px; min-width:0; }
+#session .phase .eyebrow { color:var(--accent); font-size:var(--tip-type-body); }
+#session .counter { font-size:clamp(4.75rem,24vw,7rem); line-height:.9; }
+#session .unit { font-size:var(--tip-type-xs); }
+#session .guided-phase-meter { width:100%; height:5px; border-radius:var(--tip-radius-pill); overflow:hidden; background:var(--panel2); margin-top:4px; }
+#session #phaseFill { height:100%; width:100%; background:var(--accent); border-radius:inherit; }
+#session .guided-phase-hint { min-height:2.6em; display:grid; align-content:center; text-align:center; font-size:var(--tip-type-sm); line-height:1.3; }
+#session.prepare-state .phase { border-color:var(--tip-border-control); }
+#session.work-state:not(.paused-state) .phase { background:var(--panel2); border-color:var(--accent); }
+#session.halfway-state .guided-phase-hint { color:var(--accent); font-weight:800; }
+#session.paused-state .phase { border-color:var(--tip-warning); }
+#session.paused-state .phase .eyebrow,#session.paused-state .guided-phase-hint { color:var(--tip-warning); }
+#session.paused-state #phaseFill { background:var(--tip-warning); }
+#session .guided-instructions { display:grid; gap:8px; padding:12px; min-width:0; align-content:start; }
+#session .guided-instructions h3 { font-size:var(--tip-type-xs); color:var(--muted); }
+#session .guided-instructions .how { font-size:clamp(1rem,4.3vw,1.125rem); line-height:1.42; }
+#session .guided-instructions .cue { font-size:var(--tip-type-sm); line-height:1.4; color:var(--text); }
+#session .guided-instructions .next { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 8px; border-top:1px solid var(--line); padding-top:8px; }
+#session .guided-next-label { color:var(--muted); }
+#session .controls {
+  margin-top:auto; gap:6px; background:var(--bg); padding:8px 0;
+  /* The active shell owns the safe-area inset. Do not apply it twice. */
+  bottom:var(--tip-safe-bottom);
+}
+#session .controls .tip-button { min-height:52px; padding:6px 3px; line-height:1.2; min-width:48px; }
+#session .footer { font-size:var(--tip-type-xs); margin:0; text-align:center; line-height:1.35; }
+#voiceSettings > div { flex:1 1 160px; min-width:0; }
+#voiceSettings button { flex:none; }
+@media (max-height:650px) {
+  #session { gap:6px; }
+  #session .guided-body { gap:6px; }
+  #session .guided-clock { gap:4px; }
+  #session .active-movement { min-height:0; font-size:1.45rem; }
+  #session .phase { padding:6px 8px; gap:2px; }
+  #session .counter { font-size:clamp(3.6rem,17vw,5rem); }
+  #session .guided-phase-hint { min-height:1.4em; }
+  #session .guided-instructions { padding:10px; gap:6px; }
+  #session .controls { padding:6px 0; }
+}
+@media (orientation:landscape) and (max-height:500px) and (min-width:520px) {
+  #session .guided-body { grid-template-columns:minmax(0,1fr) minmax(0,1.45fr); align-items:start; gap:10px; }
+  #session .guided-instructions { min-height:100%; }
+  #session .active-movement { font-size:1.25rem; }
+  #session .counter { font-size:3.5rem; }
+  #session .phase { padding:6px; }
+  #session .guided-phase-hint { font-size:var(--tip-type-xs); }
+  #session .guided-instructions .how { font-size:var(--tip-type-body); }
+  #session .guided-instructions h3 { font-size:var(--tip-type-xs); }
+}
+/* Large text may need a vertically flowing layout, rather than clipping instructions. */
+@media (prefers-reduced-motion:reduce) { #session #phaseFill { transition:none; } }

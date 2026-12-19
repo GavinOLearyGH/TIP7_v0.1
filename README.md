@@ -1,4 +1,4 @@
-# TIP7 v0.5.1 — Phase 2A.1 · First-Time Golfer Experience
+# TIP7 v0.6 — Phase 2B · Guided Movement Experience
 
 A deliberately simple, phone-first prototype of **TIP7: seven minutes a day of Stretch + Strength for golfers**.
 
@@ -92,3 +92,13 @@ Pinned TIPCoach header, navigation, original identity assets and Development the
 - Non-interactive Foundation completion bar replaces the numbered boxes. Movement Library and My progress remain accessible; the original professional-review note is visible before the timer starts. No newly authored movement instructions or claims of professional validation.
 - Original inline engine, all 84 movement placements, durations, skip/pause/stop rules, daily progression, `tip7_v02` schema, Coach handoff and TIPCore remain unchanged. No production release.
 - Verify with `node tests/regression.mjs`, `node tests/phase2a.mjs`, Coach handoff, universal menu, focus, and original header/browser regression in the Phase 2A.1 workflow.
+
+
+## Phase 2B — Guided Movement Experience
+
+- Compact active header and distinct preparation, movement and paused states; large countdown and interval meter, uninterrupted circuit time remaining, movement number and next-movement name. The circuit automatically changes intervals as before. The original written how-to and cue remain visible, with no new exercise prescription.
+- Explicit midpoint guidance on the 25 existing placements which already request a halfway/15-second transition. A distinct short sound cue and optional spoken reminder fire exactly once when crossing the existing midpoint; alternating movements without an explicit midpoint remain unchanged.
+- Optional device speech guidance (off by default, no new storage): movement name during preparation, existing cue at work start, explicit midpoint message. Sound mute suppresses both beeps and voice. Speech cancels on pause, background, movement transition and exit; unavailable or failed speech falls back to visual cues and original timing. Local English voice preferred if available. Physical-device sound/voice, haptics and wake-lock require real-device testing.
+- Responsive portrait and compact landscape typography, accessible controls, shared reduced-motion/focus standards, no external media or runtime dependencies. Professionally reviewed demonstrations remain a separate workstream; the prototype notice and written instructions are retained.
+- Original inline engine byte-identical, all 84 movement placements and 30/10-second intervals unchanged, 480 seconds uninterrupted, existing skip-credit behavior, local calendar progression, storage key/schema, TIPCoach and TIPCore unchanged.
+- Phase 2B workflow validates original source and browser regressions and captures before/after screens, all seven circuits and all 25 explicit midpoint placements, simulated voice/tones, responsive and enlarged-text checks. Public workflow checks exact deployed assets. Pages testing only.
