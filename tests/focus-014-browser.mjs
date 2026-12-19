@@ -43,7 +43,7 @@ for(const [engineName,engine] of [['Chromium',chromium],['WebKit',webkit]]){
    if(touch){await opener.tap();await menu.waitFor({state:'visible'});const close=menu.locator('button').first();await close.tap();await menu.waitFor({state:'hidden'});assert.equal((await focus(opener)).active,true,'touch close restoration');}
    // Actual transitions rather than blurring headings. All state is in a disposable context.
    if(c.id==='TIP9'){await screen.locator('#startPractice').click();await quiet(screen.locator('#choose h1, #choose h2').first(),'TIP9 practice heading');}
-   if(c.id==='TIP7'){const w=screen.locator('#welcomeBtn');if(await w.isVisible()){await w.click();await quiet(screen.locator('#homeTitle'),'TIP7 home heading');}}
+   if(c.id==='TIP7'){await screen.locator('#startBtn').click();await quiet(screen.locator('#setupTitle'),'TIP7 preparation heading');await screen.locator('#setupBack').click();assert.equal((await focus(screen.locator('#startBtn'))).active,true,'TIP7 return to start');}
    if(c.id==='TIPStudio'){await screen.locator('a[href="#/bag"]').first().click();await quiet(screen.locator('main[tabindex="-1"]'),'Studio bag transition');}
    if(c.id==='TIPCoach'){await screen.locator('a[href="#/explore"]').first().click();await quiet(screen.locator('main[tabindex="-1"]'),'Coach Explore transition');}
    if(c.id==='TIPDaily'){await screen.locator('.tipdaily-section-nav a[href="#tipdaily-play"]').click();await quiet(screen.locator('#tipdaily-play'),'Daily section heading');}

@@ -16,14 +16,14 @@ const browser=await chromium.launch({headless:true});const page=await browser.ne
 const visit=async hash=>{await page.goto(base+hash);await page.reload();};
 try {
  await visit('#coach=dead-bug');
- assert.equal(await page.locator('#coach7Welcome').isVisible(),true);
- assert.equal(await page.locator('#coach7Welcome [data-coach-focus]').innerText(),'Dead Bug');
- assert.match(await page.locator('#coach7Welcome [data-coach-days]').innerText(),/Day 2 · STABLE · Locked/);
- assert.match(await page.locator('#coach7Welcome [data-coach-days]').innerText(),/Day 6 · CONTROL · Locked/);
- assert.equal(await page.evaluate(()=>localStorage.getItem('tip7_v02')),null,'Arrival not a completion or onboarding');
- await page.locator('#welcomeBtn').click();
  assert.equal(await page.locator('#coach7Home').isVisible(),true);
- assert.equal(await page.locator('#startBtn').innerText(),'Start TIP7');
+ assert.equal(await page.locator('#coach7Home [data-coach-focus]').innerText(),'Dead Bug');
+ assert.match(await page.locator('#coach7Home [data-coach-days]').innerText(),/Day 2 · Strength & Stability · Locked/);
+ assert.match(await page.locator('#coach7Home [data-coach-days]').innerText(),/Day 6 · Balance & Control · Locked/);
+ assert.equal(await page.evaluate(()=>localStorage.getItem('tip7_v02')),null,'Arrival not a completion or onboarding');
+
+ assert.equal(await page.locator('#coach7Home').isVisible(),true);
+ assert.equal(await page.locator('#startBtn').innerText(),"Start today's session");
  assert.match(await page.locator('#todayLabel').innerText(),/Day 1/);
  assert.match(await page.locator('#coach7Home [data-coach-status]').innerText(),/Day 1/);
  const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);const y=[yesterday.getFullYear(),String(yesterday.getMonth()+1).padStart(2,'0'),String(yesterday.getDate()).padStart(2,'0')].join('-');
@@ -31,10 +31,13 @@ try {
  await page.evaluate(s=>localStorage.setItem('tip7_v02',JSON.stringify(s)),seeded);
  await visit('#coach=dead-bug');
  assert.match(await page.locator('#coach7Home [data-coach-status]').innerText(),/next available circuit includes/);
- assert.equal(await page.locator('#startBtn').innerText(),'Start TIP7');
+ assert.equal(await page.locator('#startBtn').innerText(),"Start today's session");
  assert.match(await page.locator('#todayLabel').innerText(),/Day 2/);
  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('tip7_v02'))),seeded);
  await page.locator('#startBtn').click();
+ assert.equal(await page.locator('#setupTitle').innerText(),'Strength & Stability');
+ assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('tip7_v02'))),seeded);
+ await page.locator('#beginSessionBtn').click();
  assert.match(await page.locator('#dayLabel').innerText(),/DAY 2/);
  page.once('dialog',d=>d.accept());await page.locator('#exitBtn').click();
  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('tip7_v02'))),seeded,'Ending early does not credit activity');

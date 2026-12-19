@@ -79,3 +79,32 @@
   .session .counter { font-size:3.5rem; }
   .session .active-movement { font-size:1.35rem; }
 }
+
+/* Phase 2A.1 — first-time and returning golfers have the same home. */
+#home .daily-heading .promise { color:var(--muted); }
+#home .today { gap:10px; }
+#home .today .daily-preview { display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:6px 4px; color:var(--accent); font-size:var(--tip-type-sm); }
+#home .today .daily-preview span { font-size:1.25rem; line-height:1; }
+.home-review { color:var(--tip-warning); font-size:var(--tip-type-xs); line-height:1.4; }
+.daily-week .week-grid { gap:4px; }
+.daily-week .daydot { min-height:6px; height:6px; border:0; background:var(--panel2); border-radius:var(--tip-radius-pill); }
+.daily-week .daydot.done { background:var(--accent); }
+.daily-week .week-head { align-items:baseline; }
+.daily-week .week-head h2 { font-size:var(--tip-type-body); }
+.daily-week .week-head .meta { text-align:right; }
+.daily-week .meta { font-size:var(--tip-type-xs); }
+#home .daily-link { min-height:52px; }
+#normalSoundSlot { display:none; }
+#setup .daily-heading { gap:6px; }
+#setup .daily-back { margin-bottom:-4px; }
+#setup .preparation-card,.daily-how { display:grid; gap:10px; }
+#setup .preparation-card h2,.daily-how h2 { font-size:1.1rem; }
+.prep-list { margin:0; padding-left:20px; display:grid; gap:6px; font-size:var(--tip-type-body); line-height:1.45; }
+.prep-sound { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-top:10px; border-top:1px solid var(--line); }
+.prep-sound > div:first-child { flex:1 1 160px; min-width:0; }
+.prep-sound > div:last-child { flex:none; }
+.prep-timing { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.prep-timing > div { display:grid; gap:4px; min-width:0; }
+.prep-timing strong { color:var(--accent); font-size:1.2rem; line-height:1.15; }
+.prep-timing span { color:var(--muted); font-size:var(--tip-type-xs); }
+#setup .primary { min-height:52px; }

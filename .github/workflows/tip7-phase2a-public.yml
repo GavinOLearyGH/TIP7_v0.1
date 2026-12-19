@@ -1,4 +1,4 @@
-name: TIP7 Phase 2A public Pages verification
+name: TIP7 Phase 2A.1 public Pages verification
 on:
   push:
     branches: [main]

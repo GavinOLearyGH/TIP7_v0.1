@@ -23,7 +23,7 @@ const server=createServer((req,res)=>{
  catch{res.writeHead(404);res.end('Not found')}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';
-const evidence='phase2a-evidence';mkdirSync(evidence,{recursive:true});
+const evidence='phase2a1-evidence';mkdirSync(evidence,{recursive:true});
 const results=[], errors=[];
 const viewports=[[320,568],[375,667],[390,844],[430,932],[768,1024],[1363,936],[390,600],[667,375]];
 const watch=p=>{
@@ -42,28 +42,38 @@ try{
  for(const [width,height] of sizes){
   const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,hasTouch:width<=430,isMobile:width<=430,serviceWorkers:'block'});
   const p=await ctx.newPage();watch(p);
-  await p.goto(base);await p.locator('#welcomeBtn').waitFor();
+  await p.goto(base);await p.locator('#startBtn').waitFor();
+  assert.equal(await p.locator('#welcome').isVisible(),false,'Unified home, no onboarding gate');
+  assert.equal(await p.locator('#todayTitle').innerText(),'Mobility & Flexibility');
+  assert.equal(await p.locator('#startBtn').innerText(),"Start today's session");
+  assert.equal(await p.locator('#weekCount').innerText(),'0 of 7 completed');
+  assert.equal(await p.locator('#weekGrid').getAttribute('aria-valuenow'),'0');
+  assert.equal(await p.locator('#soundBtn').isVisible(),false);
   assert.equal(await store(p),null,'Fresh arrival does not write progress');
-  await fit(p,'welcome');await shoot(p,width,height,'welcome',name);
-  await p.locator('#welcomeLibrary').click();await focus(p,'libraryTitle');assert.equal(await store(p),null);
+  await fit(p,'home');await shoot(p,width,height,'home',name);
+  await p.locator('#homeLibrary').click();await focus(p,'libraryTitle');assert.equal(await store(p),null);
   assert.equal(await p.locator('.movement-variant').count(),84,'All original movement placements available read-only');
   assert.ok(await p.locator('.movement-card').count()>40);
   await p.locator('#movementSearch').fill('cat-cow');assert.equal(await p.locator('.movement-card').count(),1);
   await p.locator('.movement-card summary').click();assert.equal(await p.locator('.movement-variant').count(),4);
   await fit(p,'library detail');await shoot(p,width,height,'library',name);
   await p.locator('#movementSearch').fill('not-a-movement');assert.equal(await p.locator('.daily-empty').count(),1);
-  await p.locator('#libraryBack').click();assert.equal(await p.locator('#welcomeLibrary').evaluate(e=>e===document.activeElement),true);
-  await p.locator('#welcomeProgress').click();await focus(p,'progressTitle');assert.equal(await p.locator('#totalDone').innerText(),'0');assert.equal(await store(p),null);
+  await p.locator('#libraryBack').click();assert.equal(await p.locator('#homeLibrary').evaluate(e=>e===document.activeElement),true);
+  await p.locator('#homeProgress').click();await focus(p,'progressTitle');
+  assert.equal(await p.locator('#totalDone').innerText(),'0');assert.equal(await store(p),null);
   assert.equal(await p.locator('#resetBtn').isVisible(),false);
+  assert.equal(await p.locator('#weekList .week-row').count(),7);await fit(p,'my progress');await shoot(p,width,height,'progress',name);
+  await p.locator('#howBtn').click();await focus(p,'welcomeTitle');await p.locator('#welcomeBtn').click();assert.equal(await p.locator('#progress').isVisible(),true);assert.equal(await store(p),null);
   await p.locator('#progressBack').click();
-  await p.locator('#welcomeBtn').click();await focus(p,'homeTitle');
-  assert.equal(await p.locator('#startBtn').innerText(),'Start TIP7');
-  assert.ok(await p.locator('#startBtn').isEnabled());await fit(p,'home');
-  await shoot(p,width,height,'home',name);await p.locator('#previewDetails summary').click();assert.equal(await p.locator('#previewList li').count(),12);
-  await p.locator('#previewDetails summary').click();
-  await p.locator('#homeProgress').click();assert.equal(await p.locator('#weekList .week-row').count(),7);await fit(p,'my progress');await shoot(p,width,height,'progress',name);
-  await p.locator('#progressBack').click();
-  await p.locator('#startBtn').click();assert.equal(await p.locator('#session').isVisible(),true);
+  await p.locator('#previewBtn').click();await focus(p,'setupTitle');
+  assert.equal(await p.locator('#previewDetails').getAttribute('open'),'');assert.equal(await p.locator('#previewList li').count(),12);
+  assert.match(await p.locator('#prepRequirements').innerText(),/chair/);assert.equal(await store(p),null);
+  assert.equal(await p.locator('#session').isVisible(),false);assert.ok(await p.locator('#setupSoundSlot #soundBtn').isVisible());await fit(p,'preview preparation');
+  await p.locator('#setupBack').click();assert.equal(await p.locator('#previewBtn').evaluate(e=>e===document.activeElement),true);
+  await p.locator('#startBtn').click();await focus(p,'setupTitle');assert.equal(await p.locator('#previewDetails').getAttribute('open'),null);
+  assert.equal(await store(p),null);await fit(p,'preparation');await shoot(p,width,height,'setup',name);
+  await p.locator('#beginSessionBtn').click();assert.equal(await p.locator('#session').isVisible(),true);
+  assert.equal((await store(p)).onboarded,true);
   assert.equal(await p.locator('#tip-products-toggle').isVisible(),false);assert.equal(await p.locator('#exerciseName').innerText(),'Cat-Cow');
   await fit(p,'session');
   const controls=await p.locator('.controls button').evaluateAll(xs=>xs.map(e=>{const r=e.getBoundingClientRect();return {width:r.width,height:r.height,top:r.top,bottom:r.bottom}}));
@@ -78,9 +88,10 @@ try{
   await p.evaluate(()=>document.documentElement.style.fontSize='200%');await fit(p,'200% home');
   await p.locator('#homeLibrary').click();await fit(p,'200% library');await p.locator('#libraryBack').click();
   await p.locator('#homeProgress').click();await fit(p,'200% progress');await p.locator('#progressBack').click();
+  await p.locator('#startBtn').click();await fit(p,'200% preparation');await p.locator('#setupBack').click();
   await p.evaluate(()=>document.documentElement.style.fontSize='');
   results.push({engine:name,width,height,controls:'visible 48px+',status:'PASS'});
-  console.log('PASS',name,width+'x'+height,'fresh entry, 84 placements, search, progress, preview, visible session controls, pause, sound, abort, 200% reflow');
+  console.log('PASS',name,width+'x'+height,'unified home, 84 placements, read-only browse, preparation, visible controls, pause, sound, abort, 200% reflow');
   await ctx.close();
  }
  if(name==='chromium'){
@@ -98,8 +109,10 @@ try{
    }}});
   });
   await p.clock.install({time:new Date('2026-12-18T12:00:00')});await p.clock.pauseAt(new Date('2026-12-18T12:00:01'));
-  await p.goto(base+'#coach=cat-cow');assert.ok(await p.locator('#coach7Welcome').isVisible());assert.equal(await store(p),null);
-  await p.locator('#welcomeBtn').click();assert.ok(await p.locator('#coach7Home').isVisible());await p.locator('#startBtn').click();
+  await p.goto(base+'#coach=cat-cow');assert.ok(await p.locator('#coach7Home').isVisible());assert.equal(await store(p),null);
+  await p.locator('#startBtn').click();assert.equal(await p.locator('#session').isVisible(),false);assert.equal(await store(p),null);
+  await p.clock.runFor(60000);assert.equal(await store(p),null,'Preparation does not advance timer or record activity');
+  await p.locator('#beginSessionBtn').click();
   await p.clock.runFor(10000);assert.equal(await p.locator('#timer').innerText(),'30');assert.equal(await p.locator('#phaseLabel').innerText(),'Work');
   await p.locator('#pauseBtn').click();await p.clock.runFor(3000);assert.equal(await p.locator('#timer').innerText(),'30');assert.ok((await p.evaluate(()=>window.__wakeEvents)).includes('release'));
   await p.locator('#pauseBtn').click();await p.clock.runFor(470000);
@@ -120,7 +133,23 @@ try{
   assert.ok(await p.locator('#startBtn').isDisabled());assert.equal(await p.locator('#todayTitle').innerText(),'Foundation complete');await p.locator('#homeProgress').click();
   assert.equal(await p.locator('#totalDone').innerText(),'7');assert.equal(await p.locator('#progressCount').innerText(),'7 / 7');assert.deepEqual(await store(p),full);
   p.once('dialog',d=>d.dismiss());await p.locator('#resetBtn').click();assert.deepEqual(await store(p),full);
-  p.once('dialog',d=>d.accept());await p.locator('#resetBtn').click();assert.ok(await p.locator('#welcome').isVisible());assert.equal(await store(p),null);
+  p.once('dialog',d=>d.accept());await p.locator('#resetBtn').click();assert.ok(await p.locator('#home').isVisible());assert.equal(await store(p),null);
+  const titles=['Mobility & Flexibility','Strength & Stability','Rotation & Mobility','Lower Body Strength','Full Body Mobility','Balance & Control','Full Body Foundation'];
+  for(let i=0;i<7;i++){
+    const seeded={onboarded:true,completed:Array.from({length:i},(_,j)=>j),dates:Object.fromEntries(Array.from({length:i},(_,j)=>[j,'2026-12-'+String(12+j).padStart(2,'0')])),feel:{},best:7,lifetime:i};
+    await p.evaluate(s=>localStorage.setItem('tip7_v02',JSON.stringify(s)),seeded);await p.reload();
+    assert.equal(await p.locator('#todayTitle').innerText(),titles[i]);
+    await p.locator('#startBtn').click();
+    assert.equal(await p.locator('#setupTitle').innerText(),titles[i]);
+    assert.equal(await p.locator('#prepRequirements li').count()>=1,true);assert.equal(await p.locator('#previewList li').count(),12);
+    assert.deepEqual(await store(p),seeded);await p.locator('#setupBack').click();
+  }
+  const day1={onboarded:true,completed:[],dates:{},feel:{},best:0,lifetime:0};
+  await p.evaluate(s=>localStorage.setItem('tip7_v02',JSON.stringify(s)),day1);await p.reload();await p.locator('#startBtn').click();
+  const stale={onboarded:true,completed:[0],dates:{0:'2026-12-19'},feel:{},best:1,lifetime:1};
+  await p.evaluate(s=>localStorage.setItem('tip7_v02',JSON.stringify(s)),stale);
+  await p.locator('#beginSessionBtn').click();assert.ok(await p.locator('#home').isVisible());assert.ok(await p.locator('#startBtn').isDisabled());assert.deepEqual(await store(p),stale);
+  console.log('PASS all seven display names, original day requirements, preparation read-only, stale preparation same-day guard');
   await ctx.close();
   console.log('PASS full 480-second simulated session, wake lock mock, Coach return, check-in, local reload, tomorrow unlock, existing seven-day completion, reset');
  }

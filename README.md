@@ -1,4 +1,4 @@
-# TIP7 v0.5 — Phase 2A · Daily Movement Experience
+# TIP7 v0.5.1 — Phase 2A.1 · First-Time Golfer Experience
 
 A deliberately simple, phone-first prototype of **TIP7: seven minutes a day of Stretch + Strength for golfers**.
 
@@ -82,3 +82,13 @@ Pinned TIPCoach header, navigation, original identity assets and Development the
 - Completion gives the next available action, optional existing check-in and a return to TIPCoach when arriving through a valid movement handoff.
 - Preserved: exact original inline engine, all days and instructions, 30/10 intervals, 480-second uninterrupted duration, local daily unlocks, original skip-credit semantics, `tip7_v02` schema, design system 1.1.0, local TIPCore 0.1.3 menu and 0.1.4 focus slice, and Coach handoff script. No new programme, accounts, integration or production release.
 - Source and browser regression: see `tests/phase2a.mjs` and the Phase 2A validation workflow. Public verification compares exact deployed files. Professional content review and physical-device sign-off are still pending.
+
+
+## Phase 2A.1 — First-Time Golfer Experience
+
+- Fresh and returning golfers land on the same daily homepage. First-time reading, library browsing, progress and preparation do not write any progress; onboarding is recorded only on explicit Begin session.
+- Seven plain-language display titles, consistent across home, preparation, movement library, progress, active circuit, completion and Coach handoff. The original theme identifiers and Coach movement mappings are unchanged.
+- Start today's session opens preparation with space/equipment notes derived from existing instructions, sound control, existing 10/30-second intervals and a clear Begin session action. Preview opens the same preparation screen with all 12 movements expanded. The timer does not run in preparation. A final availability check prevents stale preparation from starting a different or locked circuit.
+- Non-interactive Foundation completion bar replaces the numbered boxes. Movement Library and My progress remain accessible; the original professional-review note is visible before the timer starts. No newly authored movement instructions or claims of professional validation.
+- Original inline engine, all 84 movement placements, durations, skip/pause/stop rules, daily progression, `tip7_v02` schema, Coach handoff and TIPCore remain unchanged. No production release.
+- Verify with `node tests/regression.mjs`, `node tests/phase2a.mjs`, Coach handoff, universal menu, focus, and original header/browser regression in the Phase 2A.1 workflow.

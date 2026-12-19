@@ -1,13 +1,15 @@
-name: TIP7 Phase 2A validation
+name: TIP7 Phase 2A.1 validation
 on:
   push:
-    branches: [tip7-phase2a-validation, main]
+    branches: [tip7-phase2a1-validation, main]
     paths:
       - 'index.html'
       - 'daily-movement.js'
       - 'design-v1.1/daily-movement.css'
       - 'tests/phase2a.mjs'
       - 'tests/coach-handoff.mjs'
+      - 'tests/browser.mjs'
+      - 'tests/focus-014-browser.mjs'
       - '.github/workflows/tip7-phase2a.yml'
   workflow_dispatch:
 permissions:
@@ -34,9 +36,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: tip7-phase2a-evidence
+          name: tip7-phase2a1-evidence
           path: |
-            phase2a-evidence/
+            phase2a1-evidence/
             phase5-evidence/
             test-artifacts/
           if-no-files-found: warn
