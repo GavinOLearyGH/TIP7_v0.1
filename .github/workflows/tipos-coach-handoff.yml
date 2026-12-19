@@ -1,0 +1,26 @@
+name: TIP7 TIPOS handoff validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'coach-handoff.js'
+      - 'tests/coach-handoff.mjs'
+      - '.github/workflows/tipos-coach-handoff.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/coach-handoff.mjs
