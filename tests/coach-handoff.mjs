@@ -23,14 +23,16 @@ try {
  assert.equal(await page.evaluate(()=>localStorage.getItem('tip7_v02')),null,'Arrival not a completion or onboarding');
  await page.locator('#welcomeBtn').click();
  assert.equal(await page.locator('#coach7Home').isVisible(),true);
- assert.match(await page.locator('#startBtn').innerText(),/START DAY 1/);
+ assert.equal(await page.locator('#startBtn').innerText(),'Start TIP7');
+ assert.match(await page.locator('#todayLabel').innerText(),/Day 1/);
  assert.match(await page.locator('#coach7Home [data-coach-status]').innerText(),/Day 1/);
  const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);const y=[yesterday.getFullYear(),String(yesterday.getMonth()+1).padStart(2,'0'),String(yesterday.getDate()).padStart(2,'0')].join('-');
  const seeded={completed:[0],dates:{0:y},feel:{0:'Same'},best:4,lifetime:1,onboarded:true};
  await page.evaluate(s=>localStorage.setItem('tip7_v02',JSON.stringify(s)),seeded);
  await visit('#coach=dead-bug');
  assert.match(await page.locator('#coach7Home [data-coach-status]').innerText(),/next available circuit includes/);
- assert.match(await page.locator('#startBtn').innerText(),/START DAY 2/);
+ assert.equal(await page.locator('#startBtn').innerText(),'Start TIP7');
+ assert.match(await page.locator('#todayLabel').innerText(),/Day 2/);
  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('tip7_v02'))),seeded);
  await page.locator('#startBtn').click();
  assert.match(await page.locator('#dayLabel').innerText(),/DAY 2/);

@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-tip-focus="0.1.4" lang="en" data-tip-theme="development" data-tip-design-version="1.1.0">
+<html data-tip7-experience="2a" data-tip-focus="0.1.4" lang="en" data-tip-theme="development" data-tip-design-version="1.1.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="./vendor/tipcore-0.1.3/components/product-menu/menu.css">
 <style>.coach-handoff-note{display:grid;gap:8px;padding:14px;border:1px solid var(--tip-border-control);border-radius:var(--tip-radius-md);margin:12px 0;line-height:1.4}.coach-handoff-note p,.coach-handoff-note li{font-size:.875rem;color:var(--tip-muted)}.coach-handoff-note ul{margin:0;padding-left:20px}.coach-handoff-note[hidden]{display:none!important}.coach-handoff-note a{display:flex;align-items:center;justify-content:center;min-height:48px}</style>
 
+<link rel="stylesheet" href="./design-v1.1/daily-movement.css?v=2a">
 <link rel="stylesheet" href="./vendor/tipcore-0.1.4/design/focus.css">
 </head>
 <body>
@@ -59,30 +60,54 @@
     </nav>
   </header>
 <main class="shell" id="tip7Main">
-<section id="welcome" class="welcome hidden" aria-labelledby="welcomeTitle">
-  <div class="welcome-intro"><p class="product-endorsement">TIPOS · Build the Player.</p><h1 id="welcomeTitle" tabindex="-1">Seven minutes for your golf body.</h1><p class="promise">A simple daily circuit to build the habit of working on the physical side of your golf.</p></div>
+<section id="welcome" class="welcome daily-page hidden" aria-labelledby="welcomeTitle">
+  <div class="daily-heading"><h1 id="welcomeTitle" tabindex="-1">Your daily movement</h1><p class="promise" id="welcomePromise">Stretch &amp; strength for your golf body.</p></div>
   <aside id="coach7Welcome" class="coach-handoff-note" hidden><p class="eyebrow">Suggested by TIPCoach</p><h2 data-coach-focus></h2><p data-coach-about></p><ul data-coach-days></ul><p data-coach-status></p><a class="tip-button tip-button--secondary" href="https://gavinolearygh.github.io/TIPOS_V3.0/#/home">← Back to TIPCoach</a></aside>
-  <div class="welcome-grid"><div class="welcome-mini tip-card"><strong>Stretch</strong><p>Mobility · Range · Rotation</p></div><div class="welcome-mini tip-card"><strong>Strength</strong><p>Strength · Stability · Balance</p></div></div>
-  <div class="welcome-card">
-    <div class="foundation-intro"><div class="eyebrow">Level 1 · Foundation</div><h2>Seven days. One circuit each day.</h2></div>
-    <div class="steps"><div class="step"><strong>30 sec</strong><span>Do the exercise.</span></div><div class="step"><strong>10 sec</strong><span>Prepare for the next movement.</span></div><div class="step"><strong>12 moves</strong><span>About 8 minutes including preparation.</span></div></div>
-    <button type="button" class="primary tip-button tip-button--primary" id="welcomeBtn">Start Level 1</button>
+  <article class="today welcome-card">
+    <div class="eyebrow">Foundation · Level 1</div>
+    <h2 id="welcomeCardTitle">Seven circuits. One day at a time.</h2>
+    <p id="welcomeCardCopy">Start with Open, the first Stretch circuit.</p>
+    <p class="meta">12 movements · 8 minutes including preparation</p>
+    <button type="button" class="primary tip-button tip-button--primary" id="welcomeBtn">Begin Foundation</button>
+    <details id="welcomeHow"><summary>How TIP7 works</summary><div class="daily-detail"><p>30 seconds per movement, with 10 seconds to prepare. Complete one Foundation circuit per day; the next unlocks the following calendar day. Missing a day does not erase completed circuits.</p><p>Sound and vibration cues guide the circuit. You can pause or end a session at any time.</p></div></details>
+  </article>
+  <div class="daily-links" aria-label="Explore TIP7">
+  <button type="button" class="daily-link" id="welcomeLibrary"><span><strong>Movement library</strong><small>Explore the existing Foundation movements</small></span><span aria-hidden="true">›</span></button>
+  <button type="button" class="daily-link" id="welcomeProgress"><span><strong>My progress</strong><small>Your Foundation programme and check-ins</small></span><span aria-hidden="true">›</span></button>
   </div>
-  <p class="review-note"><strong>Prototype content.</strong> Routines and instructions have not yet been professionally reviewed. Work through a comfortable, pain-free range; stop any movement that causes pain. TIP7 is not medical or rehabilitation advice.</p>
+  <p class="review-note"><strong>Prototype content · Professional review pending.</strong> Work through a comfortable, pain-free range; stop any movement that causes pain. TIP7 is not medical or rehabilitation advice.</p>
 </section>
-<section id="home" class="hidden" aria-labelledby="homeTitle">
-  <div class="hero"><p class="product-endorsement">TIPOS · Build the Player.</p><h1 id="homeTitle" tabindex="-1">Your daily session</h1><p class="promise">Level 1 · Foundation</p></div>
+<section id="home" class="daily-page hidden" aria-labelledby="homeTitle">
+  <div class="daily-heading"><h1 id="homeTitle" tabindex="-1">Your daily movement</h1></div>
   <aside id="coach7Home" class="coach-handoff-note" hidden><p class="eyebrow">Suggested by TIPCoach</p><h2 data-coach-focus></h2><p data-coach-about></p><ul data-coach-days></ul><p data-coach-status></p><a class="tip-button tip-button--secondary" href="https://gavinolearygh.github.io/TIPOS_V3.0/#/home">← Back to TIPCoach</a></aside>
   <article class="today">
     <div class="today-top"><div><div class="eyebrow" id="todayLabel"></div><h2 id="todayTitle"></h2></div><span class="pill" id="todayPill">Today</span></div>
     <p id="todayPurpose"></p><p class="meta" id="todayMeta"></p>
-    <button type="button" class="primary tip-button tip-button--primary" id="startBtn">Start</button>
-    <p class="note" id="homeNote"></p>
+    <button type="button" class="primary tip-button tip-button--primary" id="startBtn">Start TIP7</button>
+    <p class="note" id="homeNote" hidden></p>
+    <details id="previewDetails"><summary>Preview circuit · 12 movements</summary><ol class="preview-list" id="previewList"></ol></details>
   </article>
-  <details id="previewDetails" style="margin-top:12px"><summary>Preview the circuit · 12 movements</summary><ol class="preview-list" id="previewList"></ol></details>
-  <div class="stats" aria-label="Your progress"><div class="stat"><strong id="currentStreak">0</strong><span>Current streak</span></div><div class="stat"><strong id="bestStreak">0</strong><span>Best streak</span></div><div class="stat"><strong id="totalDone">0</strong><span>Sessions done</span></div></div>
-  <section class="week" aria-labelledby="weekTitle"><div class="week-head"><h2 id="weekTitle">Foundation week</h2><span class="meta" id="weekCount">0 / 7</span></div><div class="week-grid" id="weekGrid" aria-label="Seven-day progress"></div><details><summary>View all seven days</summary><div class="week-list" id="weekList"></div></details></section>
+  <section class="week daily-week tip-card" aria-labelledby="weekTitle"><div class="week-head"><h2 id="weekTitle">Foundation programme</h2><span class="meta" id="weekCount">0 / 7</span></div><div class="week-grid" id="weekGrid" aria-label="Seven-day progress"></div></section>
+  <div class="daily-links" aria-label="Explore TIP7">
+  <button type="button" class="daily-link" id="homeLibrary"><span><strong>Movement library</strong><small>Explore the existing Foundation movements</small></span><span aria-hidden="true">›</span></button>
+  <button type="button" class="daily-link" id="homeProgress"><span><strong>My progress</strong><small>Your Foundation programme and check-ins</small></span><span aria-hidden="true">›</span></button>
+  </div>
   <p class="review-note"><strong>Prototype content · Professional review pending.</strong> Work through a comfortable, pain-free range; stop any movement that causes pain. TIP7 is not medical or rehabilitation advice.</p>
+</section>
+<section id="library" class="daily-page hidden" aria-labelledby="libraryTitle">
+  <button class="tip-button tip-button--ghost daily-back" type="button" id="libraryBack">‹ Back</button>
+  <div class="daily-heading"><h1 id="libraryTitle" tabindex="-1">Movement library</h1><p>Explore the existing Foundation movements and their instructions. This is a reference, not a separate timed session.</p></div>
+  <label for="movementSearch" class="daily-label">Find a movement</label>
+  <input type="search" id="movementSearch" class="daily-search" placeholder="Search movements, e.g. rotation" autocomplete="off">
+  <p class="meta" id="movementCount" role="status"></p>
+  <p class="review-note"><strong>Prototype content · Professional review pending.</strong> Work through a comfortable, pain-free range; stop any movement that causes pain. TIP7 is not medical or rehabilitation advice.</p>
+  <div id="movementList" class="daily-list"></div>
+</section>
+<section id="progress" class="daily-page hidden" aria-labelledby="progressTitle">
+  <button class="tip-button tip-button--ghost daily-back" type="button" id="progressBack">‹ Back</button>
+  <div class="daily-heading"><h1 id="progressTitle" tabindex="-1">My progress</h1><p>Your Foundation programme on this browser.</p></div>
+  <div class="stats" aria-label="Your progress"><div class="stat"><strong id="totalDone">0</strong><span>Sessions done</span></div><div class="stat"><strong id="currentStreak">0</strong><span>Current streak</span></div><div class="stat"><strong id="bestStreak">0</strong><span>Best streak</span></div></div>
+  <section class="week progress-week" aria-labelledby="progressWeekTitle"><div class="week-head"><h2 id="progressWeekTitle">Foundation programme</h2><span class="meta" id="progressCount">0 / 7</span></div><div class="week-list tip-card" id="weekList"></div></section>
   <div class="settings"><button type="button" class="linkbtn tip-button tip-button--ghost" id="howBtn">How TIP7 works</button><button type="button" class="linkbtn tip-button tip-button--ghost" id="resetBtn">Reset prototype progress</button></div>
   <p class="footer">Progress is saved on this browser only. Additional levels are in development.</p>
 </section>
@@ -90,12 +115,13 @@
   <div class="session-top"><h1 id="sessionTitle" tabindex="-1" style="font-size:1.25rem">Today's circuit</h1><div class="session-tools"><div id="sessionSoundSlot"></div><button type="button" class="linkbtn tip-button tip-button--ghost" id="exitBtn">End session</button></div></div>
   <div class="progress-head"><span id="dayLabel"></span><span id="stepLabel"></span></div>
   <div class="track" id="progressTrack" role="progressbar" aria-label="Circuit progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill tip-animated" id="progressFill"></div></div>
+  <h2 class="active-movement" id="exerciseName"></h2>
   <div class="phase" id="phaseWrap"><div class="eyebrow" id="phaseLabel">Prepare</div><div class="counter" id="timer" role="timer" aria-live="off">10</div><div class="unit">seconds remaining</div><span class="visually-hidden" id="phaseAnnouncement" role="status" aria-live="polite"></span></div>
-  <article class="card"><h2 id="exerciseName"></h2><div class="how" id="exerciseHow"></div><div class="cue" id="exerciseCue"></div><div class="next" id="nextUp"></div></article>
+  <article class="card"><div class="how" id="exerciseHow"></div><div class="cue" id="exerciseCue"></div><div class="next" id="nextUp"></div></article>
   <div class="controls"><button type="button" class="secondary tip-button tip-button--secondary" id="backBtn">Previous</button><button type="button" class="pause tip-button tip-button--primary" id="pauseBtn">Pause</button><button type="button" class="secondary tip-button tip-button--secondary" id="skipBtn">Next</button></div>
   <p class="footer">Prototype guidance · stop if a movement causes pain.</p>
 </section>
-<section id="complete" class="complete hidden" aria-labelledby="completeTitle"><div class="checkmark" aria-hidden="true">✓</div><div class="eyebrow" id="completeEyebrow"></div><h1 id="completeTitle" tabindex="-1"></h1><p id="completeCopy"></p><div class="summary" id="summary"></div><div id="checkin"><div class="eyebrow">TIP check-in · optional</div><h2 id="checkinQuestion"></h2><div class="choices" id="feelChoices"></div></div><div id="levelCompleteBox" class="level-complete hidden"><div class="eyebrow">Level 1 complete</div><h2>Foundation</h2><p>Seven sessions completed. Further levels are in development.</p><div class="fortynine" id="fortyNine" aria-label="7 of 49 planned sessions completed"></div></div><button type="button" class="primary tip-button tip-button--primary" id="doneBtn">Back to home</button></section>
+<section id="complete" class="complete hidden" aria-labelledby="completeTitle"><div class="checkmark" aria-hidden="true">✓</div><div class="eyebrow" id="completeEyebrow"></div><h1 id="completeTitle" tabindex="-1"></h1><p id="completeCopy"></p><div class="summary" id="summary"></div><div id="checkin"><div class="eyebrow">TIP check-in · optional</div><h2 id="checkinQuestion"></h2><div class="choices" id="feelChoices"></div></div><div id="levelCompleteBox" class="level-complete hidden"><div class="eyebrow">Level 1 complete</div><h2>Foundation</h2><p>Seven sessions completed. Further levels are in development.</p><div class="fortynine" id="fortyNine" hidden aria-label="7 of 49 planned sessions completed"></div></div><button type="button" class="primary tip-button tip-button--primary" id="doneBtn">Done</button><a class="tip-button tip-button--secondary" id="completeCoachLink" hidden href="https://gavinolearygh.github.io/TIPOS_V3.0/#/home">Back to TIPCoach</a></section>
 <div class="normal-tools" id="normalSoundSlot"><button type="button" class="iconbtn tip-button tip-button--secondary" id="soundBtn" aria-pressed="true" aria-label="Sound on">Sound on</button></div>
 <footer class="master-footer">The Irish Par · Golf. Beyond the Course.</footer>
 </main>
@@ -117,6 +143,7 @@ function finishSession(){clearInterval(tick);tick=null;beep(1000,.18);setTimeout
 $('tipHomeLink').onclick=event=>{event.preventDefault();if(tick!==null)return;if(state.onboarded){show('home');renderHome()}else show('welcome')};$('welcomeBtn').onclick=()=>{state.onboarded=true;save();show('home');renderHome();scrollTo(0,0)};$('howBtn').onclick=()=>{$('welcomeBtn').textContent='Back to home';show('welcome')};$('startBtn').onclick=startSession;$('pauseBtn').onclick=()=>{paused=!paused;renderSession()};$('skipBtn').onclick=()=>{if(phase==='prepare'){phase='work';remaining=WORK;beep(900,.08)}else if(step===11){finishSession();return}else{step++;phase='prepare';remaining=PREP;beep(650,.07)}renderSession()};$('backBtn').onclick=()=>{if(phase==='work'){phase='prepare';remaining=PREP}else if(step>0){step--;phase='prepare';remaining=PREP}renderSession()};$('soundBtn').onclick=()=>{audioOn=!audioOn;$('soundBtn').textContent=audioOn?'Sound on':'Muted';$('soundBtn').setAttribute('aria-pressed',String(audioOn));$('soundBtn').setAttribute('aria-label',audioOn?'Sound on':'Sound muted');if(audioOn)beep(650,.06)};$('exitBtn').onclick=()=>{const wasPaused=paused;paused=true;renderSession();if(confirm('End this session? Today will remain unfinished.')){clearInterval(tick);tick=null;show('home');renderHome()}else{paused=wasPaused;renderSession()}};$('doneBtn').onclick=()=>{show('home');renderHome();scrollTo(0,0)};$('resetBtn').onclick=()=>{if(confirm('Reset all TIP7 prototype progress?')){localStorage.removeItem(STORE);state=load();boot()}};document.addEventListener('visibilitychange',()=>{if(document.hidden&&tick!==null){paused=true;renderSession()}else if(!document.hidden&&tick===null&&!$('home').classList.contains('hidden')){renderHome()}});boot();
 </script>
 <script src="./coach-handoff.js?v=4d"></script>
+<script src="./daily-movement.js?v=2a"></script>
 <script defer src="./design-v1.1/product-nav.js"></script>
 <script type="module" src="./tipcore-entry.mjs?v=phase5"></script>
 </body>

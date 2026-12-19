@@ -1,0 +1,32 @@
+name: TIP7 Phase 2A public Pages verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'daily-movement.js'
+      - 'design-v1.1/daily-movement.css'
+      - '.github/workflows/tip7-phase2a-public.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for Pages and compare deployed bytes
+        shell: bash
+        run: |
+          set -eu
+          base=https://gavinolearygh.github.io/TIP7_v0.1
+          for i in $(seq 1 40); do
+            ok=true
+            for file in index.html daily-movement.js design-v1.1/daily-movement.css coach-handoff.js vendor/tipcore-0.1.4/design/focus.css; do
+              if ! curl -fsSL --max-time 15 "$base/$file?verify=${GITHUB_SHA}&attempt=$i" -o /tmp/tip7-file || ! cmp -s "$file" /tmp/tip7-file; then ok=false; break; fi
+            done
+            if "$ok"; then echo "Public Pages bytes match commit ${GITHUB_SHA} for index, presentation, Coach handoff and focus CSS"; exit 0; fi
+            sleep 8
+          done
+          echo 'Public Pages update not verified'; exit 1

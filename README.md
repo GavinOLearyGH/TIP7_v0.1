@@ -1,4 +1,4 @@
-# TIP7 v0.4 — 2027 design system 1.1.0
+# TIP7 v0.5 — Phase 2A · Daily Movement Experience
 
 A deliberately simple, phone-first prototype of **TIP7: seven minutes a day of Stretch + Strength for golfers**.
 
@@ -71,3 +71,14 @@ The guided sequence is **8:00** when uninterrupted: 12 × 30 seconds of work, 11
 ## V1.1 experience alignment
 
 Pinned TIPCoach header, navigation, original identity assets and Development theme. Normal header matches the shared contract; during active sessions the header is compact and Sound remains accessible. The seven-day programme and local progress schema are unchanged. See [the V1.1 compliance assessment](docs/V1.1-compliance.md) and regression tests. Preview only; no professionally validated exercise claims.
+
+
+## Phase 2A — The Daily Movement Experience
+
+- Minimal first-use introduction and direct returning-user Start TIP7 action; accurate eight-minute uninterrupted circuit duration. Foundation programme status is immediately visible.
+- Read-only searchable library of the existing movement names and all 84 day-specific placements/instructions, including differing instructions for the same movement. Browse without completing or onboarding. No newly authored exercises.
+- My progress shows actual existing Foundation completions, dates, check-ins and streaks. No inferred history or new progress keys. Reset remains confirmed and accessible from My progress.
+- Active movement title above larger timer, explicit preparation/work/pause presentation, pinned-touch controls, existing sound and abort behavior. Optional Screen Wake Lock where supported: release on pause/exit/completion and when backgrounded; no effect on timer or unsupported environments.
+- Completion gives the next available action, optional existing check-in and a return to TIPCoach when arriving through a valid movement handoff.
+- Preserved: exact original inline engine, all days and instructions, 30/10 intervals, 480-second uninterrupted duration, local daily unlocks, original skip-credit semantics, `tip7_v02` schema, design system 1.1.0, local TIPCore 0.1.3 menu and 0.1.4 focus slice, and Coach handoff script. No new programme, accounts, integration or production release.
+- Source and browser regression: see `tests/phase2a.mjs` and the Phase 2A validation workflow. Public verification compares exact deployed files. Professional content review and physical-device sign-off are still pending.

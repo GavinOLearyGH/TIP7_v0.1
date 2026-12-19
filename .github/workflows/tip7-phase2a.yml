@@ -1,0 +1,42 @@
+name: TIP7 Phase 2A validation
+on:
+  push:
+    branches: [tip7-phase2a-validation, main]
+    paths:
+      - 'index.html'
+      - 'daily-movement.js'
+      - 'design-v1.1/daily-movement.css'
+      - 'tests/phase2a.mjs'
+      - 'tests/coach-handoff.mjs'
+      - '.github/workflows/tip7-phase2a.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/regression.mjs
+      - run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.55.0
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/phase2a.mjs
+      - run: node tests/coach-handoff.mjs
+      - run: node tests/phase5-universal-menu.mjs
+      - run: node tests/focus-014-browser.mjs
+      - run: node tests/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tip7-phase2a-evidence
+          path: |
+            phase2a-evidence/
+            phase5-evidence/
+            test-artifacts/
+          if-no-files-found: warn

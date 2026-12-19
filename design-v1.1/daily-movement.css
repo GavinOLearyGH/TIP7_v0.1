@@ -1,0 +1,81 @@
+/* TIP7 Phase 2A — scoped Development presentation. Shared focus follows this file. */
+.daily-page { display:grid; gap:12px; }
+.daily-heading { display:grid; gap:6px; margin-bottom:2px; }
+.daily-heading h1 { font-size:clamp(1.75rem,6vw,2rem); }
+.daily-page .today { gap:10px; }
+.daily-page .today h2 { margin-top:3px; }
+.daily-page .today .primary { min-height:52px; font-size:1rem; }
+.daily-page .today .meta { line-height:1.4; }
+.daily-page .review-note { margin:0; }
+.daily-page .coach-handoff-note { margin:0; }
+.daily-page [hidden], #complete [hidden] { display:none!important; }
+.daily-page .daily-week { margin:0; padding:12px; gap:10px; }
+.daily-week h2 { font-size:1rem; }
+.daily-week .daydot { aspect-ratio:auto; min-height:38px; }
+.daily-links { display:grid; border:1px solid var(--line); border-radius:var(--tip-radius-lg); background:var(--panel); padding:0 12px; }
+.daily-link { display:flex; width:100%; align-items:center; justify-content:space-between; gap:12px; text-align:left; border:0; border-bottom:1px solid var(--line); background:none; color:var(--text); min-height:64px; padding:10px 2px; cursor:pointer; }
+.daily-link:last-child { border-bottom:0; }
+.daily-link strong,.daily-link small { display:block; overflow-wrap:anywhere; }
+.daily-link strong { font-size:1rem; line-height:1.25; }
+.daily-link small { color:var(--muted); font-size:var(--tip-type-xs); line-height:1.35; margin-top:3px; }
+.daily-link > span:last-child { color:var(--accent); font-size:1.6rem; flex:none; }
+.daily-back { justify-self:start; min-height:48px; }
+.daily-label { display:block; font-weight:700; font-size:var(--tip-type-sm); }
+.daily-search { width:100%; min-height:48px; min-width:0; padding:10px 12px; border:1px solid var(--tip-border-control); color:var(--text); background:var(--panel); border-radius:var(--tip-radius-md); font:inherit; font-size:1rem; }
+.daily-list { display:grid; gap:8px; }
+.movement-card summary { padding:12px 14px; }
+.movement-card summary strong { font-size:1rem; }
+.movement-card summary small { display:block; font-weight:400; color:var(--muted); padding-left:17px; margin-top:3px; }
+.daily-detail { padding:12px 14px; display:grid; gap:8px; font-size:var(--tip-type-sm); }
+.movement-variant { display:grid; gap:8px; }
+.movement-variant + .movement-variant { border-top:1px solid var(--line); padding-top:12px; }
+.movement-variant h3 { font-size:var(--tip-type-sm); color:var(--accent); }
+.movement-variant p { color:var(--text); }
+.movement-variant .meta,.movement-variant .movement-cue { color:var(--muted); }
+.daily-empty { padding:12px; }
+#progress .stats, #progress .progress-week, #progress .settings { margin:0; }
+#progress .week-list { padding:0 12px; }
+#progress .week-row { align-items:flex-start; }
+#progress .week-row .status { flex:none; }
+#progress .week-row small { line-height:1.45; margin-top:3px; }
+
+/* Active movement: title and countdown read together; existing controls and semantics. */
+.session { gap:10px; }
+.session .session-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 10px; }
+.session .session-tools { flex:1 1 auto; justify-content:flex-end; gap:8px; }
+.session .session-tools .linkbtn { margin-left:0; padding-inline:8px; }
+.session .active-movement { font-size:clamp(1.45rem,6vw,2rem); text-align:center; line-height:1.15; margin:4px 0 0; }
+.session .phase { background:var(--panel); border:1px solid var(--line); border-radius:var(--tip-radius-lg); padding:10px 6px; gap:3px; }
+.session .phase .eyebrow { font-size:var(--tip-type-body); text-transform:uppercase; letter-spacing:.03em; }
+.session .counter { font-size:clamp(4.75rem,22vw,6.5rem); line-height:.95; }
+.session.prepare-state .phase { border-color:var(--tip-border-control); }
+.session.work-state .phase { border-color:var(--accent); }
+.session.work-state .phase .counter { color:var(--text); }
+.session.paused-state .phase { border-color:var(--tip-warning); }
+.session.paused-state .phase .eyebrow { color:var(--tip-warning); }
+.session .card { gap:8px; padding:12px; }
+.session .how { font-size:clamp(1rem,4.3vw,1.15rem); line-height:1.45; }
+.session .cue { padding-top:8px; }
+.session .controls { gap:8px; padding:8px 0 max(8px,var(--tip-safe-bottom)); }
+.session .controls .tip-button { min-height:52px; font-size:.9rem; }
+.session .controls .pause { font-size:1rem; }
+.session .footer { font-size:var(--tip-type-xs); text-align:center; }
+#complete .summary-line { font-size:var(--tip-type-sm); }
+#completeCoachLink { min-height:48px; display:flex; justify-content:center; align-items:center; }
+@media (max-width:360px) {
+  .session .session-top { align-items:flex-start; }
+  .session .session-tools { justify-content:space-between; }
+  .session .counter { font-size:4.75rem; }
+}
+@media (max-height:650px) {
+  .session { gap:7px; }
+  .session .phase { padding:6px; }
+  .session .counter { font-size:clamp(3.6rem,16vw,5rem); }
+  .session .active-movement { margin:0; }
+  .session .card { padding:10px; gap:6px; }
+}
+@media (max-height:500px) and (orientation:landscape) {
+  .session .phase { padding:4px; }
+  .session .counter { font-size:3.5rem; }
+  .session .active-movement { font-size:1.35rem; }
+}
