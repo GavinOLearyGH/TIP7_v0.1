@@ -1,0 +1,10 @@
+{
+  "repository": "TIP7_v0.1",
+  "products": [
+    "tip7"
+  ],
+  "activeImports": {
+    "tipcore-entry.mjs": "tipcore-panel.mjs?v=core040",
+    "tipcore-panel.mjs": "tipcore-0.4.0/registry/products.generated.mjs"
+  }
+}

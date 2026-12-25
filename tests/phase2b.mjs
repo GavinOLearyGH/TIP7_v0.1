@@ -6,8 +6,8 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 
-// Strip only the audited 0.1.5 registry and import-query changes when comparing older release snapshots.
-const beforeBrand=(f,s)=>f==='tipcore-entry.mjs'?s.replace('./tipcore-panel.mjs?v=brand015','./tipcore-panel.mjs'):f==='tipcore-panel.mjs'?s.replace('TIPCore 0.1.5 / Registry 1.2.0','TIPCore 0.1.3 / Registry 1.1.0').replaceAll('vendor/tipcore-0.1.5/registry/','vendor/tipcore-0.1.3/registry/').replace('panel.dataset.tipcore="0.1.5"','panel.dataset.tipcore="0.1.3"'):s;
+// Strip only the audited 0.1.5 and 0.4.0 registry and import-query changes when comparing older release snapshots.
+const beforeBrand=(f,s)=>f==='tipcore-entry.mjs'?s.replace('./tipcore-panel.mjs?v=core040','./tipcore-panel.mjs?v=brand015').replace('./tipcore-panel.mjs?v=brand015','./tipcore-panel.mjs'):f==='tipcore-panel.mjs'?s.replace('TIPCore 0.4.0 / Registry 2.0.0','TIPCore 0.1.5 / Registry 1.2.0').replaceAll('vendor/tipcore-0.4.0/registry/','vendor/tipcore-0.1.5/registry/').replace('vendor/tipcore-clubhouse-0.2.0/menu.mjs','vendor/tipcore-clubhouse-0.1.0/menu.mjs').replace('panel.dataset.tipcore="0.4.0"','panel.dataset.tipcore="0.1.5"').replace('TIPCore 0.1.5 / Registry 1.2.0','TIPCore 0.1.3 / Registry 1.1.0').replaceAll('vendor/tipcore-0.1.5/registry/','vendor/tipcore-0.1.3/registry/').replace('panel.dataset.tipcore="0.1.5"','panel.dataset.tipcore="0.1.3"'):s;
 const baseline='04139cca68dddf663f67ce3663cac1c3767a7827';
 const html=readFileSync('index.html','utf8');
 const script=s=>s.match(/<script>([\s\S]*?)<\/script>/)[1];
