@@ -183,12 +183,14 @@ try{
  // Simultaneous starts use one generation. Only one event per circuit, even
  // with two real completions. A confirmed reset creates a genuinely new ID.
  {
- const c=await context(),a=await page(c),b=await page(c);
+ const c=await context({start:'2026-12-26T18:00:00.000Z'}),a=await page(c),b=await page(c);
  // Onboard once before both tabs load the shared source save.
  await a.evaluate(k=>localStorage.setItem(k,JSON.stringify({completed:[],dates:{},feel:{},best:0,lifetime:0,onboarded:true})),key);
  await a.reload();await b.reload();await Promise.all([begin(a,false),begin(b,false)]);
  const [ga,gb]=await Promise.all([waitGeneration(a),waitGeneration(b)]);assert.ok(ga);assert.equal(ga,gb,'transactional generation shared');
- await setTime(b,'2026-12-26T04:50:01.000Z');await Promise.all([ticks(a,480),ticks(b,480)]);await $(a,'complete').waitFor();await $(b,'complete').waitFor();await count(a,1);await noAdditional(b,1);
+ await setTime(b,'2026-12-26T18:00:01.000Z');await Promise.all([ticks(a,480),ticks(b,480)]);await $(a,'complete').waitFor();await $(b,'complete').waitFor();
+ // Both simulated tab clocks must now observe the later actual completion.
+ await Promise.all([setTime(a,'2026-12-26T18:08:02.000Z'),setTime(b,'2026-12-26T18:08:02.000Z')]);await count(a,1);await noAdditional(b,1);
  const id=(await events(a))[0].eventId;await b.close();await done(a);
  const oldSave=await raw(a),oldMarker=await raw(a,marker);await reset(a,false);assert.equal(await raw(a),oldSave);assert.equal(await raw(a,marker),oldMarker);
  await reset(a,true);assert.equal(await raw(a),null);assert.match(await raw(a,marker),/^reset:[a-f0-9]{32}$/);await noAdditional(a,1);
