@@ -1,0 +1,98 @@
+name: TIP7 Daily Touch producer validation
+on:
+  push:
+    branches: [tip7-daily-touch-validation, main]
+    paths:
+      - 'index.html'
+      - 'daily-touch-*.js'
+      - 'daily-touch-*.mjs'
+      - 'vendor/tipcore-0.5.0/**'
+      - 'tests/daily-touch-*.mjs'
+      - '.github/workflows/tip7-daily-touch.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/daily-touch-source.mjs
+      - run: node tests/regression.mjs
+      - run: node --test tests/navigation-040.test.mjs
+      - run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.55.0
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/phase2a.mjs
+      - run: node tests/phase2b.mjs
+      - run: node tests/coach-handoff.mjs
+      - run: node tests/phase5-universal-menu.mjs
+      - run: node tests/focus-014-browser.mjs
+      - run: node tests/browser.mjs
+      - run: node tests/navigation-040-browser.mjs
+        env:
+          BROWSER: chromium
+      - run: node tests/navigation-040-browser.mjs
+        env:
+          BROWSER: webkit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tip7-v061-regression
+          path: |
+            phase2a1-evidence/
+            phase2b-evidence/
+            phase5-evidence/
+            test-artifacts/
+          if-no-files-found: warn
+  daily-touch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: GavinOLearyGH/TIPCore
+          ref: 48ca31adf43dab821e95dca7d4bcdb4b513037df
+          path: .tipcore-test
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: GavinOLearyGH/TIPClubhouse
+          ref: 0c73136d8710f3676cb8e85f28310a6ebdb67264
+          path: .clubhouse-test
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run check
+        working-directory: .tipcore-test
+      - run: node tests/daily-touch-source.mjs
+        env:
+          TIPCORE_TEST_ROOT: .tipcore-test
+          CLUBHOUSE_TEST_ROOT: .clubhouse-test
+      - run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.55.0
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node tests/daily-touch-browser.mjs
+        env:
+          BROWSER: ${{ matrix.engine }}
+          CLUBHOUSE_TEST_ROOT: .clubhouse-test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tip7-v061-daily-touch-${{ matrix.engine }}
+          path: daily-touch-evidence/
+          if-no-files-found: warn

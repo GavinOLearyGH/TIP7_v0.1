@@ -1,4 +1,4 @@
-# TIP7 v0.6 — Phase 2B · Guided Movement Experience
+# TIP7 v0.6.1 — Daily Touch Integration
 
 A deliberately simple, phone-first prototype of **TIP7: seven minutes a day of Stretch + Strength for golfers**.
 
@@ -102,3 +102,13 @@ Pinned TIPCoach header, navigation, original identity assets and Development the
 - Responsive portrait and compact landscape typography, accessible controls, shared reduced-motion/focus standards, no external media or runtime dependencies. Professionally reviewed demonstrations remain a separate workstream; the prototype notice and written instructions are retained.
 - Original inline engine byte-identical, all 84 movement placements and 30/10-second intervals unchanged, 480 seconds uninterrupted, existing skip-credit behavior, local calendar progression, storage key/schema, TIPCoach and TIPCore unchanged.
 - Phase 2B workflow validates original source and browser regressions and captures before/after screens, all seven circuits and all 25 explicit midpoint placements, simulated voice/tones, responsive and enlarged-text checks. Public workflow checks exact deployed assets. Pages testing only.
+
+## V0.6.1 — Daily Touch Integration
+
+The locally vendored, checksummed TIPCore 0.5.0 / Daily Touch Contract 1.0.0 slice (release `48ca31adf43dab821e95dca7d4bcdb4b513037df`, matching Registry 2.0.0) connects qualifying TIP7 completion to TIPClubhouse V0.5A within the same browser/storage partition. Navigation remains on TIPCore 0.4.0, focus 0.1.4 and Design System 1.1.0. Public pillar: TIPTraining · Build the Player. No other product or live site change.
+
+- An independent transient observer marks only naturally elapsed complete 30-second work intervals of the explicit guided session. All 12 are required; skipping preparation or returning to complete missed work is fine. Pause, background, skip, early exit, visits, review, check-in and old progress are never credited. Existing product skip-credit rules, programme, instructions, 480-second circuit, audio/voice, progress and TIPCoach remain unchanged.
+- At natural finish, capture the actual UTC instant, validate current persisted eligibility, call the existing completion/save, and validate saved readback. Use opaque cryptographically random Foundation generation + circuit index for idempotence. Transactional product identity in `tip7.daily-touch.identity.v1` and a separate reset marker `tip7.daily-touch.reset.v1` guard duplicates and stale/reset sessions. Rotate only after real confirmed reset; prior Daily Touch events remain. A malformed, unavailable or ambiguous identity suppresses optional credit. No new fields in `tip7_v02`; no new progress history or backfill.
+- Only the seven contract event fields are recorded in the shared optional IndexedDB ledger. No exercises, check-ins, scores, personal or health information, source saves, external requests, or accounts. ET participation day is independent of the product's existing local-day gating. No claim that physical movement was measured. The golfer is never asked to continue for a streak.
+- Optional errors/blocked storage do not affect product progress, timer or navigation. No synthetic durable fallback. If navigation or storage loss interrupts optional recording there is no invented retry/backfill. Clearing browser storage can lose local records; separate installed app, browser, profile, private or device contexts do not imply continuity.
+- Validation: source parity and pinned bundle verification plus actual Clubhouse V0.5A browser consumer checks in isolated same-origin test contexts. See [adoption decisions and test scope](docs/daily-touch-integration.md). Physical-device installed Home Screen continuity, actual audio/haptics and professional review remain separate gates. Pages preview only.

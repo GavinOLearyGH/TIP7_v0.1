@@ -1,0 +1,37 @@
+name: TIP7 Daily Touch public Pages verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'daily-touch-*.js'
+      - 'daily-touch-*.mjs'
+      - 'vendor/tipcore-0.5.0/**'
+      - '.github/workflows/tip7-daily-touch-public.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Wait for exact Pages assets
+        shell: bash
+        run: |
+          set -eu
+          base=https://gavinolearygh.github.io/TIP7_v0.1
+          # Runtime modules are exact pinned files; docs/fixtures need not be fetched by clients.
+          files="index.html daily-touch-integration.js daily-touch-producer.mjs guided-movement.js daily-movement.js coach-handoff.js vendor/tipcore-0.5.0/registry/products.generated.mjs $(find vendor/tipcore-0.5.0/daily-touch/1.0.0 -maxdepth 1 -name '*.mjs' | sort)"
+          for i in $(seq 1 40); do
+            ok=true
+            for file in $files; do
+              if ! curl -fsSL --max-time 15 "$base/$file?verify=${GITHUB_SHA}&attempt=$i" -o /tmp/tip7-file || ! cmp -s "$file" /tmp/tip7-file; then ok=false; break; fi
+            done
+            if "$ok"; then echo "Public TIP7 V0.6.1 exact Pages bytes match commit ${GITHUB_SHA} (entry, producer, original guided/Coach and pinned contract runtime)"; exit 0; fi
+            sleep 8
+          done
+          echo 'TIP7 V0.6.1 Pages update not verified'; exit 1
